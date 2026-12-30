@@ -1,8 +1,8 @@
 // Œufs contre tous : la cagnotte de points et ce qu'on peut débloquer avec.
-export const HATS = [['Borsalino', 0], ['Casquette', 300], ['Béret', 400], ['Chapeau de paille', 500], ['Chapeau de fête', 600], ['Toque de chef', 900], ['Stetson', 1200], ['Haut-de-forme', 1800], ['Couronne', 4000], ['Bonnet à pompon', 350], ['Casque de chantier', 450], ['Oreilles de lapin', 800], ['Chapeau de pirate', 1000], ['Casque de pilote', 1100], ['Chapeau de sorcière', 1200], ['Casque viking', 1400], ['Auréole', 2500]];
-export const SPECS = [['Noires', 0], ['Rondes', 300], ['Cœurs', 600], ['Étoiles', 800], ['Monocle', 1200], ['Bandeau', 1500], ['Lunettes 3D', 500], ['Pilote dorées', 700], ['Masque de ski', 900], ['Visière cyber', 1800]];
+export const HATS = [['Borsalino', 0], ['Casquette', 300], ['Béret', 400], ['Chapeau de paille', 500], ['Chapeau de fête', 600], ['Toque de chef', 900], ['Stetson', 1200], ['Haut-de-forme', 1800], ['Couronne', 4000], ['Bonnet à pompon', 350], ['Casque de chantier', 450], ['Oreilles de lapin', 800], ['Chapeau de pirate', 1000], ['Casque de pilote', 1100], ['Chapeau de sorcière', 1200], ['Casque viking', 1400], ['Auréole', 2500], ['Casserole de combat', 0]];
+export const SPECS = [['Espionne', 0], ['Rondes', 300], ['Cœurs', 600], ['Étoiles', 800], ['Monocle', 1200], ['Bandeau', 1500], ['Lunettes 3D', 500], ['Pilote dorées', 700], ['Masque de ski', 900], ['Visière cyber', 1800], ['Peinture de guerre', 0]];
 export const GUNS = [['D\'origine', 0], ['Laquées rouge', 1000], ['En or', 2500], ['Camouflage', 800], ['Zébrées', 1200], ['Givrées', 1500], ['Arc-en-ciel', 3500]];
-export const COU = [['Rien', 0], ['Nœud papillon', 300], ['Cravate', 400], ['Écharpe', 500], ['Collier de fleurs', 600], ['Médaille', 800], ['Cape', 1500]];
+export const COU = [['Rien', 0], ['Nœud papillon', 300], ['Cravate', 400], ['Écharpe', 500], ['Collier de fleurs', 600], ['Médaille', 800], ['Cape', 1500], ['Cartouchière de maïs', 0]];
 /* Dernier nombre : durée en parties. Ceux qui durent une partie sont les « spéciaux ». */
 export const PERKS = [
   ['tire', 'Tirelire', 'Tu commences avec 250 pièces de plus.', 300, 1],
@@ -21,6 +21,8 @@ export const POW = PERKS.filter(p => p[0] !== 'box').map(p => p[0]);
 /* Les spéciaux annoncés par un autre joueur : on ne garde que ceux qui existent. */
 export const cleanPow = l => Object.fromEntries((Array.isArray(l) ? l.slice(0, 40) : []).filter(k => POW.includes(k)).map(k => [k, 1]));
 export const KINDS = [HATS, SPECS, GUNS, COU];
+/* La tenue de départ : casserole, peinture de guerre et cartouchière. */
+export const TENUE = [17, 10, 0, 7];
 const int = (v, a, b) => Number.isFinite(+v) ? Math.min(b, Math.max(a, Math.floor(+v))) : a;
 export const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0'), pts = n => fmt(n) + (n > 1 ? ' points' : ' point');
 /* Une tenue venue d'un autre joueur ou du disque n'est jamais crue sur parole. */
@@ -28,7 +30,8 @@ export const cleanFit = f => KINDS.map((k, i) => { const v = Array.isArray(f) ? 
 /* La tenue d'un agent IA, tirée au hasard pour la manche : la même chez tous les joueurs. */
 export function hasard(seed, id) { let g = Math.imul(seed ^ (id + 1) * 0x9e3779b1, 0x85ebca6b) ^ seed >>> 7; return KINDS.map(l => { g = Math.imul(g ^ g >>> 15, 0x2c1b3c6d) + 0x6d2b79f5 | 0; return ((g ^ g >>> 13) >>> 0) % l.length; }); }
 export function cleanSave(O) {
-  O.pts = int(O.pts, 0, 1e9); O.own = KINDS.map((k, i) => [...new Set([0, ...(Array.isArray(O.own?.[i]) ? O.own[i] : []).filter(v => Number.isInteger(v) && v > 0 && v < k.length)])]);
+  O.pts = int(O.pts, 0, 1e9); O.own = KINDS.map((k, i) => [...new Set([...k.map((q, j) => q[1] ? -1 : j).filter(j => j >= 0), ...(Array.isArray(O.own?.[i]) ? O.own[i] : []).filter(v => Number.isInteger(v) && v > 0 && v < k.length)])]);
+  if (!O.look) { O.look = 1; O.fit = cleanFit(O.fit).map((v, i) => v || TENUE[i]); }
   O.fit = cleanFit(O.fit).map((v, i) => O.own[i].includes(v) ? v : 0); O.perk = Object.fromEntries(PERKS.map(([id]) => [id, int(O.perk?.[id], 0, 99)]));
   const b = O.bag; O.bag = b && Array.isArray(b.has) && Array.isArray(b.mag) ? { has: Array.from({ length: 11 }, (_, i) => i === 2 || (i > 2 && b.has[i]) ? 1 : 0), mag: Array.from({ length: 11 }, (_, i) => int(b.mag[i], 0, 30)), grain: int(b.grain, 0, 99) } : null;
 }

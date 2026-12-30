@@ -115,6 +115,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ======================================================================
+Police Bangers (titres et menus)
+======================================================================
+
+Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+Sous licence SIL Open Font License 1.1, dont le texte complet suit celui de Lilita One, juste après.
+
+
+======================================================================
 Police Lilita One
 ======================================================================
 

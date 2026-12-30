@@ -2,7 +2,7 @@
 
 Toutes les poules du comté veulent ton œuf d'or. Achète des armes, pose des tourelles et tiens vague après vague, seul ou jusqu'à 8 entre amis.
 
-![L'œuf d'or devant la grange, une poule au minigun monte la garde](images/affiche.jpg)
+![Au soleil couchant, une poule coiffée d'une casserole garde l'œuf d'or, minigun à l'aile, un colosse dans le dos](images/affiche.jpg)
 
 ## Installer
 

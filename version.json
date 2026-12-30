@@ -1,10 +1,11 @@
 {
- "numero": 4,
- "version": "1.3",
+ "numero": 5,
+ "version": "1.4",
  "date": "2026-12-30",
  "notes": [
-  "Balles pénétrantes, enflammées et explosives à l'armurerie, trois niveaux chacune.",
-  "Les munitions spéciales se cumulent et marchent avec le revolver, le fusil de chasse, la mitraillette, la carabine et le minigun."
+  "Nouvel accueil : ton œuf assiégé au soleil couchant, tourelles et colosse en direct.",
+  "Nouvelle héroïne, nouveau logo, nouvelle icône et menus en coquille d'œuf.",
+  "Trois tenues offertes : casserole de combat, peinture de guerre et cartouchière de maïs."
  ],
  "web": [
   {
@@ -13,14 +14,19 @@
    "taille": 28569
   },
   {
+   "nom": "accueil.js",
+   "sha256": "7f7c79ea2668fde56c2c9c1e707450d163dbff6425f5521999c0d040f77a564a",
+   "taille": 1499
+  },
+  {
    "nom": "aviation.js",
    "sha256": "d74d83afae9a8e7770ce91ac8f5c06a74e090606f6195f7af468a3047d59f03a",
    "taille": 24825
   },
   {
    "nom": "couverture.jpg",
-   "sha256": "8839812b15f2d4b8535adda965d7b12bc722b5e69bf10a29b2fff84cf8c04d0c",
-   "taille": 486715
+   "sha256": "27b8a70e5045a52eb48ad5fd446076bc11cd61014daed203b20d2dcaf8a35f6e",
+   "taille": 460626
   },
   {
    "nom": "dedales.js",
@@ -44,8 +50,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "c317ae9de5890443d8cae856b8840dd3fd338f35bdde5f653c91b84d8536c5a3",
-   "taille": 141611
+   "sha256": "47032c48b8a54bc0f277f0b7114a61c727be6e6584c6a87508e94037424c8f9b",
+   "taille": 147781
   },
   {
    "nom": "geo.js",
@@ -59,13 +65,13 @@
   },
   {
    "nom": "hen.js",
-   "sha256": "fe4c3c738fc2328b1bd0a4f5516031403593a7ce54d48a9356f5544da31fbac2",
-   "taille": 44538
+   "sha256": "f49626b8484eca27166797224d8560fd2463b8bd551d5f1f9975d5f3bbbd3695",
+   "taille": 44537
   },
   {
    "nom": "index.html",
-   "sha256": "5a67c9dc69aff2b6e23d455d5f2ede7ed64bf7de889d3ba35ceb853385f27796",
-   "taille": 28834
+   "sha256": "c8a15d170429fc969b8d09852ee8a88667411fe86f8db63b98d0724c81fb9a5d",
+   "taille": 45182
   },
   {
    "nom": "interieurs.js",
@@ -74,8 +80,8 @@
   },
   {
    "nom": "lanceur.html",
-   "sha256": "78f4b10a396a1afad6a760c61b91ffabee335508a3ae157eaf72baa255dc9d39",
-   "taille": 7138
+   "sha256": "1ceb3e10e1d7e325943c093083c6c61abf15bfeba1c355a7aa9447e068cbc98a",
+   "taille": 19992
   },
   {
    "nom": "lave.js",
@@ -94,7 +100,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "c58508549a1b94c1d3dca2b14c149a1fcabd17984aa6dde10538b8dabf0a12bf",
+   "sha256": "41a3ad3601c319d39648bad9b91ad4d89014897a67501b838c2b8842783c9716",
    "taille": 4452
   },
   {
@@ -139,8 +145,8 @@
   },
   {
    "nom": "shop.js",
-   "sha256": "2277f09e464f6cd2ce13cfd168c8766440b3db52b435169a97b61ead3c051fa2",
-   "taille": 4811
+   "sha256": "ad600cbfc19ee1e31090d76cd0a3670a928d87628741ea98265c162186331ae3",
+   "taille": 5149
   },
   {
    "nom": "siege.js",
@@ -1029,8 +1035,8 @@
   },
   {
    "nom": "tenue.js",
-   "sha256": "bafc322c4cc49857f2390ae16838055364739dd450378d584b33b24082fe1650",
-   "taille": 32657
+   "sha256": "d508ac14645e8dcc745a7f860ef390a099e0ee7a730a8874c889c92c8c0ad35a",
+   "taille": 35477
   },
   {
    "nom": "tex.js",
@@ -1043,15 +1049,20 @@
    "taille": 691648
   },
   {
+   "nom": "titre.woff2",
+   "sha256": "ecf0ca2ea740926193030cf0026bcb84cf63885d020002653509d3b9d739de00",
+   "taille": 24052
+  },
+  {
    "nom": "world.js",
    "sha256": "5db84aee0b2da622d117a0aa99a3083682783ee940b0ccda6bd070a0ed1afb6b",
    "taille": 130050
   }
  ],
  "exe": {
-  "build": 2,
-  "sha256": "d975f65adf67a65579bd9bf72e63910739406010bb12a3e9f43e7eb06af2ed0b",
-  "taille": 34887218,
-  "source": "3a6b4a37bd5433bf54856c8dc204b5f6173024881c195a12d11377b4a1065c0c"
+  "build": 3,
+  "sha256": "5bab00c027182bfa206cc557e02c9da5b46d1f9809f2170147b08b05ce63492b",
+  "taille": 34943351,
+  "source": "38c782c51c19b243914933c0405605f49e70cfed354005e1f59322be074a63f7"
  }
 }
