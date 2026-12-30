@@ -10,9 +10,11 @@ Toutes les poules du comté veulent ton œuf d'or. Achète des armes, pose des t
 2. Fais un clic droit dessus, puis « Extraire tout ».
 3. Lance `Oeufs contre tous.exe` et clique sur « Jouer ».
 
-Le jeu se met ensuite à jour tout seul à chaque démarrage. Il fonctionne aussi sans Internet.
+Tu ne télécharges le jeu qu'une fois. À chaque démarrage, il cherche les nouveautés ici, sur GitHub, et met à jour le jeu **et le lanceur lui-même**. Il fonctionne aussi sans Internet.
 
-Il faut Windows 10 ou 11 (64 bits), Microsoft Edge ou Google Chrome, et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
+> **Tu as la version 1.0 ?** Son lanceur ne sait pas encore se remplacer : télécharge le nouveau une dernière fois. Tes points sont gardés.
+
+Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le jeu n'est pas signé : clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
 ## Le jeu
 
@@ -46,7 +48,7 @@ Menu « Jouer entre amis » : une personne crée un salon et donne le code de 5 
 ## Pour modifier le jeu
 
 - `jeu/` : le jeu, en JavaScript. Les règles du siège sont dans `siege.js` (vagues, ennemis, prix).
-- `lanceur.go` : le lanceur Windows.
-- `python3 outils/publier.py 1.1 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour.
+- `lanceur.go` et `fenetre_windows.go` : le lanceur Windows, ses mises à jour et sa fenêtre.
+- `python3 outils/publier.py 1.1 "Nouveauté"` : prépare une version. Il faut Go. Une fois les fichiers envoyés sur `main`, tous les joueurs reçoivent la mise à jour. Le programme Windows n'est refait que si le lanceur a changé, et les lanceurs déjà installés se remplacent tout seuls.
 
-Jeu créé avec Claude, sur le moteur de [Chicken Espion HD](https://github.com/Kyraxas/Chicken-Espion-HD). Les licences des composants libres (three.js, Rapier, PeerJS, polices, sons) sont dans `LICENCES.txt`.
+Jeu créé avec Claude, sur le moteur de [Chicken Espion HD](https://github.com/Kyraxas/Chicken-Espion-HD). Les licences des composants libres (three.js, Rapier, PeerJS, go-webview2, polices, sons) sont dans `LICENCES.txt`.

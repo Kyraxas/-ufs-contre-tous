@@ -16,7 +16,7 @@ const $ = id => document.getElementById(id), show = (id, v) => { const e = $(id)
 const text = (id, t) => { const e = $(id); if (e._t !== t) { e._t = t; e.textContent = t; } };
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
 /* Le lanceur Windows sert le jeu sur ce port et sait fermer la fenêtre. */
-const LANCEUR = location.hostname === '127.0.0.1' && location.port[0] === '4' && location.port.length === 5, native = m => { if (!LANCEUR || m !== 'quit') return false; fetch('/_/quitter', { method: 'POST' }).catch(() => { }); return true; };
+const LANCEUR = location.hostname === '127.0.0.1' && location.port[0] === '4' && location.port.length === 5, native = m => { try { if (window.chrome?.webview) { window.chrome.webview.postMessage(m); return true; } } catch { } if (!LANCEUR || m !== 'quit') return false; fetch('/_/quitter', { method: 'POST' }).catch(() => { }); return true; };
 
 /* ---------- Réglages gardés sur le PC ---------- */
 const O = { nick: '', sens: 1, vol: .7, q: 2, map: 0, diff: 1, nr: 0, rm: 0, mus: .5, pts: 0, rev: 0, vue1: 1, rec: 0 };

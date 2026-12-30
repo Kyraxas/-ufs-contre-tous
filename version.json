@@ -1,12 +1,10 @@
 {
- "numero": 1,
- "version": "1.0",
+ "numero": 2,
+ "version": "1.1",
  "date": "2026-12-30",
  "notes": [
-  "Première version : protège l'œuf d'or contre des vagues de poules, seul ou jusqu'à 8 entre amis.",
-  "Huit armes à acheter, du revolver au minigun, et trois défenses à poser et à améliorer.",
-  "Frappe aérienne et bombe atomique pour les cas désespérés.",
-  "Vingt cartes, six sortes de poules, un colosse toutes les 5 vagues."
+  "Le lanceur a maintenant sa propre fenêtre, comme Chicken Espion.",
+  "Il se met à jour tout seul, lui aussi : plus besoin de le télécharger à nouveau."
  ],
  "web": [
   {
@@ -46,8 +44,8 @@
   },
   {
    "nom": "game.js",
-   "sha256": "52eaf420f9efcba67145205c337e326afa9910254cfbf540796cefa3e067174f",
-   "taille": 139614
+   "sha256": "1530bbe556220bec86098a90501149b70c43df8bc27eb2e21d8d6dcc285379a5",
+   "taille": 139715
   },
   {
    "nom": "geo.js",
@@ -76,8 +74,8 @@
   },
   {
    "nom": "lanceur.html",
-   "sha256": "12e8859bfc7bac36b5d821b442bb63a82c057e71f1c855277b55953c5d436204",
-   "taille": 6193
+   "sha256": "e6566a5d8f8f7c52fd1f5f2e1fedceb720336970609ed96314fdb7cd0e5cdc76",
+   "taille": 6811
   },
   {
    "nom": "lave.js",
@@ -96,7 +94,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "37cd4ef050ce64ba4c87f05f5f828dda592474c9388b6a05045b59bf2204c2f2",
+   "sha256": "2822a57a9f9c5115811cfb9818d44b3ef808d5875bf73b1f867336c8d2bbe7f2",
    "taille": 4452
   },
   {
@@ -1049,5 +1047,11 @@
    "sha256": "5db84aee0b2da622d117a0aa99a3083682783ee940b0ccda6bd070a0ed1afb6b",
    "taille": 130050
   }
- ]
+ ],
+ "exe": {
+  "build": 1,
+  "sha256": "e5a7587dceb424df61ca4b8f5beff2216b7bd6350917650b4c3a34dfeae43055",
+  "taille": 34886927,
+  "source": "c1807eecca74b95597c42b46a688ed7b16d708cdb1d3bda082fadabeb967becb"
+ }
 }

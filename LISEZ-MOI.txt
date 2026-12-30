@@ -3,15 +3,17 @@
 
 LANCER LE JEU
 Double-clique sur « Oeufs contre tous.exe », puis sur « Jouer ». Rien à
-installer. Il faut Windows 10 ou 11 (64 bits), Microsoft Edge (déjà présent)
-ou Google Chrome, et de préférence une vraie carte graphique.
+installer. Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie
+carte graphique. Extrais d'abord le zip (clic droit, « Extraire tout ») :
+ouvert depuis l'intérieur du zip, le lanceur ne peut pas se mettre à jour.
 
 Au premier lancement, Windows peut afficher « Windows a protégé votre
 ordinateur », parce que le programme n'a pas de signature payante.
 Clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
 LES MISES À JOUR
-Garde ce programme : il se met à jour tout seul au démarrage, depuis
+Garde ce programme, tu n'auras plus à le télécharger : au démarrage, il met
+à jour le jeu et se remplace lui-même quand il le faut, depuis
 https://github.com/Kyraxas/-ufs-contre-tous
 Sans Internet, il lance la version que tu as déjà.
 

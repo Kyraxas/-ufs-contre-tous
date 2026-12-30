@@ -1,9 +1,11 @@
 // Œufs contre tous : le lanceur Windows.
-// Il sert le jeu sur ce PC seulement (127.0.0.1), l'ouvre dans une fenêtre Edge ou Chrome sans barre d'adresse,
-// et va chercher les mises à jour sur GitHub. Chaque fichier reçu est vérifié avant de servir.
+// Il ouvre le jeu dans sa propre fenêtre et va chercher les mises à jour sur GitHub : celles du jeu, et les siennes.
+// Le jeu n'est servi qu'à ce PC (127.0.0.1). Chaque fichier reçu est vérifié avant de servir.
 package main
 
 import (
+	"archive/zip"
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"embed"
@@ -20,7 +22,6 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -41,12 +42,20 @@ type fichier struct {
 	Sha256 string `json:"sha256"`
 	Taille int64  `json:"taille"`
 }
+
+// Le programme lui-même : build augmente seulement quand le lanceur change.
+type programme struct {
+	Build  int    `json:"build"`
+	Sha256 string `json:"sha256"` // empreinte du zip
+	Taille int64  `json:"taille"`
+}
 type version struct {
 	Numero int       `json:"numero"`
 	Nom    string    `json:"version"`
 	Date   string    `json:"date"`
 	Notes  []string  `json:"notes"`
 	Web    []fichier `json:"web"`
+	Exe    programme `json:"exe"`
 }
 type etat struct {
 	Phase   string   `json:"phase"` // cherche, charge, pret, horsligne, erreur
@@ -55,6 +64,8 @@ type etat struct {
 	Pct     int      `json:"pct"`
 	Mo      string   `json:"mo"`
 	Avant   string   `json:"avant,omitempty"`
+	Lanceur bool     `json:"lanceur"` // le programme vient d'être remplacé, il servira au prochain démarrage
+	Build   int      `json:"build"`
 }
 
 type jeu struct {
@@ -65,6 +76,9 @@ type jeu struct {
 	v       version
 	e       etat
 	vu      time.Time // dernier signe de vie de la fenêtre
+	page    bool      // la fenêtre a affiché sa première page
+	parti   bool      // la partie est lancée : on ne change plus les fichiers sous ses pieds
+	build   int       // numéro de ce lanceur
 }
 
 func (j *jeu) prendre(v version) {
@@ -192,53 +206,173 @@ func (j *jeu) mettreAJour() {
 		return
 	}
 	j.mu.RLock()
-	ici, avant := j.v.Numero, j.v.Nom
+	ici, avant, notes := j.v.Numero, j.v.Nom, j.v.Notes
 	j.mu.RUnlock()
-	if n.Numero <= ici {
+	web := n.Numero > ici
+	moi, remplacable := monFichier()
+	exe := n.Exe.Build > j.build && empreinteSure(n.Exe.Sha256) && n.Exe.Taille > 0 && n.Exe.Taille < 300<<20 && remplacable
+	if !web && !exe {
 		fin("pret")
 		return
 	}
 	var liste []fichier
 	var total, recu int64
-	for _, f := range n.Web {
-		if !j.present(f) {
-			liste = append(liste, f)
-			total += f.Taille
+	if web {
+		for _, f := range n.Web {
+			if !j.present(f) {
+				liste = append(liste, f)
+				total += f.Taille
+			}
 		}
+	}
+	if exe {
+		total += n.Exe.Taille
 	}
 	j.noter(func(e *etat) {
 		e.Phase, e.Version, e.Notes, e.Pct = "charge", n.Nom, n.Notes, 0
 		e.Mo = strings.Replace(fmt.Sprintf("%.1f", float64(total)/1e6), ".", ",", 1)
 	})
-	rate := func() {
-		j.noter(func(e *etat) { e.Phase, e.Version, e.Notes = "erreur", j.v.Nom, j.v.Notes })
-	}
-	for _, f := range liste {
-		cx, arret := context.WithTimeout(context.Background(), 5*time.Minute)
-		seg := strings.Split(f.Nom, "/")
-		for i := range seg {
-			seg[i] = url.PathEscape(seg[i])
+	vu := func(k int) {
+		recu += int64(k)
+		if total > 0 {
+			p := int(recu * 100 / total)
+			j.noter(func(e *etat) { e.Pct = min(p, 99) })
 		}
-		b, err := telecharger(cx, c, source+"jeu/"+strings.Join(seg, "/")+"?v="+f.Sha256[:12], f.Taille+1, func(k int) {
-			recu += int64(k)
-			if total > 0 {
-				p := int(recu * 100 / total)
-				j.noter(func(e *etat) { e.Pct = min(p, 99) })
+	}
+	if web {
+		rate := func() { j.noter(func(e *etat) { e.Phase, e.Version, e.Notes = "erreur", avant, notes }) }
+		for _, f := range liste {
+			cx, arret := context.WithTimeout(context.Background(), 5*time.Minute)
+			seg := strings.Split(f.Nom, "/")
+			for i := range seg {
+				seg[i] = url.PathEscape(seg[i])
 			}
-		})
-		arret()
-		if err != nil || empreinte(b) != f.Sha256 || ecrire(filepath.Join(j.dossier, f.Sha256), b) != nil {
+			b, err := telecharger(cx, c, source+"jeu/"+strings.Join(seg, "/")+"?v="+f.Sha256[:12], f.Taille+1, vu)
+			arret()
+			if err != nil || empreinte(b) != f.Sha256 || ecrire(filepath.Join(j.dossier, f.Sha256), b) != nil {
+				rate()
+				return
+			}
+		}
+		if ecrire(filepath.Join(j.dossier, "version.json"), d) != nil {
 			rate()
 			return
 		}
+		if j.adopter(n) { // sinon la partie a déjà commencé : la nouvelle version servira au prochain démarrage
+			j.menage(n)
+		}
 	}
-	if ecrire(filepath.Join(j.dossier, "version.json"), d) != nil {
-		rate()
-		return
+	change := false
+	if exe {
+		cx, arret := context.WithTimeout(context.Background(), 20*time.Minute)
+		b, err := telecharger(cx, c, source+"Oeufs-contre-tous-Windows.zip?v="+n.Exe.Sha256[:12], n.Exe.Taille+1, vu)
+		arret()
+		if err == nil && empreinte(b) == n.Exe.Sha256 {
+			if p, err := extraire(b); err == nil {
+				change = remplacer(moi, p) == nil
+			}
+		}
+	}
+	j.noter(func(e *etat) {
+		e.Phase, e.Pct, e.Lanceur = "pret", 100, change
+		if web {
+			e.Avant = avant
+		}
+	})
+}
+
+/* Passe à la nouvelle version, sauf si la partie est déjà lancée. */
+func (j *jeu) adopter(n version) bool {
+	j.mu.RLock()
+	parti := j.parti
+	j.mu.RUnlock()
+	if parti {
+		return false
 	}
 	j.prendre(n)
-	j.noter(func(e *etat) { e.Phase, e.Pct, e.Avant = "pret", 100, avant })
-	j.menage(n)
+	return true
+}
+
+/* ---------- Le lanceur se remplace lui-même ---------- */
+
+/* Où est ce programme, et a-t-on le droit de le remplacer ? Pas s'il a été ouvert depuis l'intérieur du zip. */
+func monFichier() (string, bool) {
+	p, err := os.Executable()
+	if err != nil {
+		return "", false
+	}
+	if q, err := filepath.EvalSymlinks(p); err == nil {
+		p = q
+	}
+	if t, err := filepath.EvalSymlinks(os.TempDir()); err == nil && strings.HasPrefix(strings.ToLower(p), strings.ToLower(t)+string(filepath.Separator)) {
+		return p, false
+	}
+	f, err := os.CreateTemp(filepath.Dir(p), ".essai-*")
+	if err != nil {
+		return p, false
+	}
+	f.Close()
+	os.Remove(f.Name())
+	return p, true
+}
+
+/* Le programme rangé dans le zip. */
+func extraire(b []byte) ([]byte, error) {
+	z, err := zip.NewReader(bytes.NewReader(b), int64(len(b)))
+	if err != nil {
+		return nil, err
+	}
+	for _, f := range z.File {
+		if path.Ext(f.Name) != ".exe" || f.UncompressedSize64 > 400<<20 {
+			continue
+		}
+		r, err := f.Open()
+		if err != nil {
+			return nil, err
+		}
+		defer r.Close()
+		d, err := io.ReadAll(io.LimitReader(r, 400<<20))
+		if err != nil {
+			return nil, err
+		}
+		if len(d) < 1<<20 || d[0] != 'M' || d[1] != 'Z' {
+			return nil, fmt.Errorf("programme abîmé")
+		}
+		return d, nil
+	}
+	return nil, fmt.Errorf("pas de programme dans le zip")
+}
+
+/* Windows laisse renommer un programme ouvert, mais pas l'effacer : l'ancien est mis de côté, puis jeté au prochain démarrage. */
+func remplacer(moi string, d []byte) error {
+	neuf, ancien := moi+".nouveau", moi+".ancien"
+	if err := os.WriteFile(neuf, d, 0o755); err != nil {
+		os.Remove(neuf)
+		return err
+	}
+	os.Remove(ancien)
+	if err := os.Rename(moi, ancien); err != nil {
+		os.Remove(neuf)
+		return err
+	}
+	if err := os.Rename(neuf, moi); err != nil {
+		os.Rename(ancien, moi)
+		os.Remove(neuf)
+		return err
+	}
+	return nil
+}
+func jeterAncien() {
+	p, err := os.Executable()
+	if err != nil {
+		return
+	}
+	for i := 0; i < 10; i++ {
+		if err := os.Remove(p + ".ancien"); err == nil || os.IsNotExist(err) {
+			return
+		}
+		time.Sleep(time.Second)
+	}
 }
 
 /* On jette les fichiers des anciennes versions. */
@@ -290,6 +424,12 @@ func (j *jeu) servir(port string, quitter func()) http.Handler {
 		if nom == "" {
 			nom = "lanceur.html"
 		}
+		if path.Ext(nom) == ".html" {
+			j.mu.Lock()
+			j.page = true
+			j.parti = j.parti || nom == "index.html"
+			j.mu.Unlock()
+		}
 		d, ok := j.lire(nom)
 		if !ok {
 			http.NotFound(w, r)
@@ -311,6 +451,9 @@ func (j *jeu) vivant() bool {
 	defer j.mu.RUnlock()
 	return time.Since(j.vu) < 11*time.Second
 }
+
+/* La fenêtre a-t-elle déjà demandé une page ? */
+func (j *jeu) aRepondu() bool { j.mu.RLock(); defer j.mu.RUnlock(); return j.page }
 
 func navigateur() string {
 	if n := os.Getenv("OCT_NAVIGATEUR"); n != "" {
@@ -344,10 +487,11 @@ func main() {
 		}
 		racine = filepath.Join(d, "Oeufs contre tous")
 	}
-	if s := os.Getenv("OCT_SOURCE"); s != "" && runtime.GOOS != "windows" { // seulement pour les essais
+	if s := os.Getenv("OCT_SOURCE"); strings.HasPrefix(s, "http://127.0.0.1:") { // seulement pour les essais, sur ce PC
 		source = s
 	}
-	j := &jeu{dossier: filepath.Join(racine, "maj"), base: map[string]string{}, e: etat{Phase: "cherche"}}
+	go jeterAncien()
+	j := &jeu{dossier: filepath.Join(racine, "maj"), base: map[string]string{}, build: v0.Exe.Build, e: etat{Phase: "cherche", Build: v0.Exe.Build}}
 	os.MkdirAll(j.dossier, 0o755)
 	for _, f := range v0.Web {
 		j.base[f.Nom] = f.Sha256
@@ -373,7 +517,9 @@ func main() {
 		if r, err := c.Get("http://127.0.0.1:" + p + "/etat.json"); err == nil {
 			r.Body.Close()
 			if r.Header.Get("X-Jeu") == signature {
-				dire("Le jeu est déjà ouvert.")
+				if !devant() {
+					dire("Le jeu est déjà ouvert.")
+				}
 				return
 			}
 		}
@@ -387,6 +533,14 @@ func main() {
 	go j.mettreAJour()
 
 	adresse := "http://127.0.0.1:" + port + "/"
+	secours := func() { j.dansNavigateur(ctx, adresse, racine) }
+	if !fenetre(ctx, j, adresse, racine, secours) {
+		secours()
+	}
+}
+
+/* Filet de sécurité : sans fenêtre à lui, le jeu s'ouvre dans Edge ou Chrome, sans barre d'adresse. */
+func (j *jeu) dansNavigateur(ctx context.Context, adresse, racine string) {
 	nav := navigateur()
 	if nav == "" {
 		dire("Il faut Microsoft Edge ou Google Chrome pour jouer. Installe l'un des deux, puis relance le jeu.")

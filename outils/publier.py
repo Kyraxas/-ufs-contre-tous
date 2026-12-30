@@ -1,16 +1,34 @@
 #!/usr/bin/env python3
-"""Prépare une nouvelle version : écrit version.json, puis fabrique l'exe et le zip.
-Usage : python3 outils/publier.py 1.1 "Première nouveauté" "Deuxième nouveauté" """
+"""Prépare une nouvelle version du jeu.
+
+    python3 outils/publier.py 1.2 "Première nouveauté" "Deuxième nouveauté"
+
+Ce qui a changé dans jeu/ part tout seul chez les joueurs. Le programme Windows n'est refait que si le lanceur
+lui-même a changé (ou avec --lanceur) : son numéro augmente, et les lanceurs déjà installés se remplacent tout seuls.
+Il faut Go. Ensuite : git add -A, git commit, git push."""
 import datetime, hashlib, json, os, pathlib, re, subprocess, sys, zipfile
-R = pathlib.Path(__file__).resolve().parent.parent; J = R / 'jeu'; V = R / 'version.json'
-nom, notes = sys.argv[1], sys.argv[2:]
-net = J / 'net.js'; s = net.read_text('utf-8'); s = re.sub(r"VERSION = '[^']*'", f"VERSION = '{nom}'", s); net.write_text(s, 'utf-8')
-avant = json.loads(V.read_text('utf-8')) if V.exists() else {}
-web = [{'nom': p.relative_to(J).as_posix(), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest(), 'taille': p.stat().st_size} for p in sorted(J.rglob('*')) if p.is_file()]
-V.write_text(json.dumps({'numero': avant.get('numero', 0) + 1, 'version': nom, 'date': datetime.date.today().isoformat(), 'notes': notes or avant.get('notes', []), 'web': web}, ensure_ascii=False, indent=1) + '\n', 'utf-8')
-T = R / 'construit'; T.mkdir(exist_ok=True); exe = T / 'Oeufs contre tous.exe'
-subprocess.run(['go', 'build', '-trimpath', '-ldflags', '-s -w -H windowsgui', '-o', str(exe), '.'], cwd=R, check=True, env={**os.environ, 'GOOS': 'windows', 'GOARCH': 'amd64', 'CGO_ENABLED': '0'})
-z = R / 'Oeufs-contre-tous-Windows.zip'
-with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as q:
-    q.write(exe, 'Oeufs contre tous/Oeufs contre tous.exe'); q.write(R / 'LISEZ-MOI.txt', 'Oeufs contre tous/LISEZ-MOI.txt'); q.write(R / 'LICENCES.txt', 'Oeufs contre tous/LICENCES.txt')
-print(nom, len(web), 'fichiers', round(z.stat().st_size / 1e6, 1), 'Mo')
+R = pathlib.Path(__file__).resolve().parent.parent; J = R / 'jeu'; V = R / 'version.json'; Z = R / 'Oeufs-contre-tous-Windows.zip'
+force = '--lanceur' in sys.argv; args = [a for a in sys.argv[1:] if a != '--lanceur']
+if not args: sys.exit(__doc__)
+nom, notes = args[0], args[1:]
+h = lambda b: hashlib.sha256(b).hexdigest()
+net = J / 'net.js'; s = net.read_text('utf-8'); n = re.sub(r"VERSION = '[^']*'", f"VERSION = '{nom}'", s)
+if n != s: net.write_bytes(n.encode('utf-8'))
+avant = json.loads(V.read_text('utf-8')) if V.exists() else {}; exe = avant.get('exe') or {'build': 0}
+src = hashlib.sha256()
+for p in sorted([*R.glob('*.go'), *R.glob('*.syso'), R / 'go.mod', *(p for p in (R / 'vendor').rglob('*') if p.is_file())]): src.update(p.relative_to(R).as_posix().encode() + b'\0' + p.read_bytes())
+src = src.hexdigest()
+v = {'numero': avant.get('numero', 0) + 1, 'version': nom, 'date': datetime.date.today().isoformat(), 'notes': notes or avant.get('notes', []),
+     'web': [{'nom': p.relative_to(J).as_posix(), 'sha256': h(p.read_bytes()), 'taille': p.stat().st_size} for p in sorted(J.rglob('*')) if p.is_file()]}
+ecrire = lambda: V.write_bytes((json.dumps(v, ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
+refaire = force or exe.get('source') != src or not Z.exists() or h(Z.read_bytes()) != exe.get('sha256')
+if refaire:
+    v['exe'] = {'build': exe['build'] + 1}; ecrire()  # le programme connaît son propre numéro
+    T = R / 'construit'; T.mkdir(exist_ok=True); e = T / 'Oeufs contre tous.exe'
+    subprocess.run(['go', 'build', '-mod=vendor', '-trimpath', '-ldflags', '-s -w -H windowsgui', '-o', str(e), '.'], cwd=R, check=True, env={**os.environ, 'GOOS': 'windows', 'GOARCH': 'amd64', 'CGO_ENABLED': '0'})
+    with zipfile.ZipFile(Z, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as q:
+        for f, a in ((e, 'Oeufs contre tous.exe'), (R / 'LISEZ-MOI.txt', 'LISEZ-MOI.txt'), (R / 'LICENCES.txt', 'LICENCES.txt')): q.write(f, 'Oeufs contre tous/' + a)
+    b = Z.read_bytes(); v['exe'].update(sha256=h(b), taille=len(b), source=src)
+else: v['exe'] = exe
+ecrire()
+print(f"Version {nom} : {len(v['web'])} fichiers. Lanceur n° {v['exe']['build']}" + (' refait.' if refaire else ' inchangé.'))
