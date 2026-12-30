@@ -1,10 +1,9 @@
 {
- "numero": 2,
- "version": "1.1",
+ "numero": 3,
+ "version": "1.2",
  "date": "2026-12-30",
  "notes": [
-  "Le lanceur a maintenant sa propre fenêtre, comme Chicken Espion.",
-  "Il se met à jour tout seul, lui aussi : plus besoin de le télécharger à nouveau."
+  "Quand le lanceur a une mise à jour, il s'installe et redémarre tout seul, dès l'ouverture."
  ],
  "web": [
   {
@@ -74,8 +73,8 @@
   },
   {
    "nom": "lanceur.html",
-   "sha256": "e6566a5d8f8f7c52fd1f5f2e1fedceb720336970609ed96314fdb7cd0e5cdc76",
-   "taille": 6811
+   "sha256": "78f4b10a396a1afad6a760c61b91ffabee335508a3ae157eaf72baa255dc9d39",
+   "taille": 7138
   },
   {
    "nom": "lave.js",
@@ -94,7 +93,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "2822a57a9f9c5115811cfb9818d44b3ef808d5875bf73b1f867336c8d2bbe7f2",
+   "sha256": "07d0e3f5b85d6ee0ec090e479c13192b44bbed48f2a4289ea2cfd4116534e3b7",
    "taille": 4452
   },
   {
@@ -1049,9 +1048,9 @@
   }
  ],
  "exe": {
-  "build": 1,
-  "sha256": "e5a7587dceb424df61ca4b8f5beff2216b7bd6350917650b4c3a34dfeae43055",
-  "taille": 34886927,
-  "source": "c1807eecca74b95597c42b46a688ed7b16d708cdb1d3bda082fadabeb967becb"
+  "build": 2,
+  "sha256": "d975f65adf67a65579bd9bf72e63910739406010bb12a3e9f43e7eb06af2ed0b",
+  "taille": 34887218,
+  "source": "3a6b4a37bd5433bf54856c8dc204b5f6173024881c195a12d11377b4a1065c0c"
  }
 }

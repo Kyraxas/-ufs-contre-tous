@@ -34,6 +34,7 @@ var embarque embed.FS
 var versionEmbarquee []byte
 
 const signature = "oeufs-contre-tous"
+const argSuite = "--suite"
 
 var source = "https://raw.githubusercontent.com/Kyraxas/-ufs-contre-tous/main/"
 
@@ -66,6 +67,9 @@ type etat struct {
 	Avant   string   `json:"avant,omitempty"`
 	Lanceur bool     `json:"lanceur"` // le programme vient d'être remplacé, il servira au prochain démarrage
 	Build   int      `json:"build"`
+	Relance bool     `json:"relance"` // le nouveau lanceur prend la suite tout de suite
+	Coince  bool     `json:"coince"`  // une mise à jour du lanceur existe, mais ce dossier ne permet pas de le remplacer
+	Page    string   `json:"page"`    // empreinte de l'écran du lanceur : s'il change, il se recharge
 }
 
 type jeu struct {
@@ -79,6 +83,8 @@ type jeu struct {
 	page    bool      // la fenêtre a affiché sa première page
 	parti   bool      // la partie est lancée : on ne change plus les fichiers sous ses pieds
 	build   int       // numéro de ce lanceur
+	suite   bool      // ouvert par l'ancien lanceur, qui vient de se remplacer
+	quitter func()
 }
 
 func (j *jeu) prendre(v version) {
@@ -88,7 +94,7 @@ func (j *jeu) prendre(v version) {
 	}
 	j.mu.Lock()
 	j.v, j.table = v, t
-	j.e.Version, j.e.Notes = v.Nom, v.Notes
+	j.e.Version, j.e.Notes, j.e.Page = v.Nom, v.Notes, t["lanceur.html"]+t["couverture.jpg"]
 	j.mu.Unlock()
 }
 func (j *jeu) noter(f func(*etat)) { j.mu.Lock(); f(&j.e); j.mu.Unlock() }
@@ -210,7 +216,11 @@ func (j *jeu) mettreAJour() {
 	j.mu.RUnlock()
 	web := n.Numero > ici
 	moi, remplacable := monFichier()
-	exe := n.Exe.Build > j.build && empreinteSure(n.Exe.Sha256) && n.Exe.Taille > 0 && n.Exe.Taille < 300<<20 && remplacable
+	exe := n.Exe.Build > j.build && empreinteSure(n.Exe.Sha256) && n.Exe.Taille > 0 && n.Exe.Taille < 300<<20 && !j.suite // jamais deux fois de suite
+	if exe && !remplacable {
+		exe = false
+		j.noter(func(e *etat) { e.Coince = true })
+	}
 	if !web && !exe {
 		fin("pret")
 		return
@@ -273,6 +283,9 @@ func (j *jeu) mettreAJour() {
 			}
 		}
 	}
+	if change && j.relancer(moi) {
+		return
+	}
 	j.noter(func(e *etat) {
 		e.Phase, e.Pct, e.Lanceur = "pret", 100, change
 		if web {
@@ -294,6 +307,26 @@ func (j *jeu) adopter(n version) bool {
 }
 
 /* ---------- Le lanceur se remplace lui-même ---------- */
+
+/* Ouvre le nouveau lanceur et lui laisse la place. Si la partie est déjà lancée, il attendra le prochain démarrage. */
+func (j *jeu) relancer(moi string) bool {
+	j.mu.Lock()
+	if j.parti {
+		j.mu.Unlock()
+		return false
+	}
+	j.e.Pct, j.e.Relance = 100, true
+	j.mu.Unlock()
+	c := exec.Command(moi, argSuite)
+	c.Dir = filepath.Dir(moi)
+	if c.Start() != nil {
+		j.noter(func(e *etat) { e.Relance = false })
+		return false
+	}
+	time.Sleep(900 * time.Millisecond) // le temps de lire le message
+	j.quitter()
+	return true
+}
 
 /* Où est ce programme, et a-t-on le droit de le remplacer ? Pas s'il a été ouvert depuis l'intérieur du zip. */
 func monFichier() (string, bool) {
@@ -367,7 +400,7 @@ func jeterAncien() {
 	if err != nil {
 		return
 	}
-	for i := 0; i < 10; i++ {
+	for i := 0; i < 40; i++ {
 		if err := os.Remove(p + ".ancien"); err == nil || os.IsNotExist(err) {
 			return
 		}
@@ -492,6 +525,7 @@ func main() {
 	}
 	go jeterAncien()
 	j := &jeu{dossier: filepath.Join(racine, "maj"), base: map[string]string{}, build: v0.Exe.Build, e: etat{Phase: "cherche", Build: v0.Exe.Build}}
+	j.suite = len(os.Args) > 1 && os.Args[1] == argSuite
 	os.MkdirAll(j.dossier, 0o755)
 	for _, f := range v0.Web {
 		j.base[f.Nom] = f.Sha256
@@ -507,7 +541,20 @@ func main() {
 	// Toujours la même porte, pour que les points et les réglages soient retrouvés à chaque démarrage.
 	var ln net.Listener
 	var port string
+	if j.suite { // l'ancien lanceur est en train de se fermer : on attend qu'il libère la place
+		for i := 0; i < 80 && ln == nil; i++ {
+			if l, err := net.Listen("tcp", "127.0.0.1:47831"); err == nil {
+				ln, port = l, "47831"
+			} else {
+				time.Sleep(250 * time.Millisecond)
+			}
+		}
+		time.Sleep(700 * time.Millisecond) // et que son moteur d'affichage s'arrête
+	}
 	for _, p := range []string{"47831", "47832", "47833"} {
+		if ln != nil {
+			break
+		}
 		l, err := net.Listen("tcp", "127.0.0.1:"+p)
 		if err == nil {
 			ln, port = l, p
@@ -529,6 +576,7 @@ func main() {
 		return
 	}
 	ctx, quitter := context.WithCancel(context.Background())
+	j.quitter = quitter
 	go http.Serve(ln, j.servir(port, quitter))
 	go j.mettreAJour()
 

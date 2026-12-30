@@ -10,7 +10,7 @@ Toutes les poules du comté veulent ton œuf d'or. Achète des armes, pose des t
 2. Fais un clic droit dessus, puis « Extraire tout ».
 3. Lance `Oeufs contre tous.exe` et clique sur « Jouer ».
 
-Tu ne télécharges le jeu qu'une fois. À chaque démarrage, il cherche les nouveautés ici, sur GitHub, et met à jour le jeu **et le lanceur lui-même**. Il fonctionne aussi sans Internet.
+Tu ne télécharges le jeu qu'une fois. À chaque démarrage, il cherche les nouveautés ici, sur GitHub, et met à jour le jeu **et le lanceur lui-même**. Tout s'installe dès l'ouverture : si le lanceur change, il redémarre tout seul. Il fonctionne aussi sans Internet.
 
 > **Tu as la version 1.0 ?** Son lanceur ne sait pas encore se remplacer : télécharge le nouveau une dernière fois. Tes points sont gardés.
 
