@@ -31,7 +31,8 @@ L'ARMURERIE (touche B)
 Revolver, fusil de chasse, mitraillette, œufs explosifs, carabine à lunette,
 lance-grenades, lance-épis, minigun. Barricades, tourelles et canons à poser,
 que tu améliores en t'approchant (touche E). Frappe aérienne, bombe atomique,
-meilleures munitions, soins et réparation de l'œuf.
+balles pénétrantes, enflammées et explosives, meilleures munitions, soins
+et réparation de l'œuf.
 
 COMMANDES (modifiables dans Options)
 Z Q S D ........ bouger              B ... armurerie

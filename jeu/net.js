@@ -1,5 +1,5 @@
 // Œufs contre tous : liaison directe entre joueurs (WebRTC, via PeerJS). L'hôte fait autorité.
-export const VERSION = '1.2';
+export const VERSION = '1.3';
 const PRE = 'oeufs-contre-tous1-', AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const cfg = () => Object.assign({ debug: 0 }, window.PEER_CFG || {});
 export const Net = {

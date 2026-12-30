@@ -21,6 +21,7 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 - **Six sortes de poules :** la poule, le poussin rapide, le coq costaud, la poule volante, la poule-bombe et le colosse, toutes les 5 vagues.
 - **Neuf armes :** la fourche du départ, puis revolver, fusil de chasse, mitraillette, œufs explosifs, carabine à lunette, lance-grenades, lance-épis et minigun.
 - **Des défenses à poser :** barricades, tourelles et canons à grenades, avec trois niveaux.
+- **Des munitions spéciales :** balles pénétrantes, enflammées et explosives, trois niveaux chacune, et tout se cumule.
 - **Les grands moyens :** frappe aérienne et bombe atomique.
 - **Vingt cartes** où presque tout se casse pièce par pièce, dont quatre de nuit noire.
 - **10, 20, 30 vagues ou sans fin**, en trois niveaux de difficulté.

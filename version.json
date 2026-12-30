@@ -1,9 +1,10 @@
 {
- "numero": 3,
- "version": "1.2",
+ "numero": 4,
+ "version": "1.3",
  "date": "2026-12-30",
  "notes": [
-  "Quand le lanceur a une mise à jour, il s'installe et redémarre tout seul, dès l'ouverture."
+  "Balles pénétrantes, enflammées et explosives à l'armurerie, trois niveaux chacune.",
+  "Les munitions spéciales se cumulent et marchent avec le revolver, le fusil de chasse, la mitraillette, la carabine et le minigun."
  ],
  "web": [
   {
@@ -38,13 +39,13 @@
   },
   {
    "nom": "fx.js",
-   "sha256": "2ccc91fa2184629500fd4f91c5906342b156d0e356efaa4f895732066c1e0562",
-   "taille": 21406
+   "sha256": "f77da52846ed7c86a416c37a1421bb6622b7a7691e31cafe88d74d97aee7587d",
+   "taille": 23021
   },
   {
    "nom": "game.js",
-   "sha256": "1530bbe556220bec86098a90501149b70c43df8bc27eb2e21d8d6dcc285379a5",
-   "taille": 139715
+   "sha256": "c317ae9de5890443d8cae856b8840dd3fd338f35bdde5f653c91b84d8536c5a3",
+   "taille": 141611
   },
   {
    "nom": "geo.js",
@@ -63,8 +64,8 @@
   },
   {
    "nom": "index.html",
-   "sha256": "c50dc1a9de6026e7dcfa715002e47dc57c28be306196d455956013f5e04e61c4",
-   "taille": 28447
+   "sha256": "5a67c9dc69aff2b6e23d455d5f2ede7ed64bf7de889d3ba35ceb853385f27796",
+   "taille": 28834
   },
   {
    "nom": "interieurs.js",
@@ -93,7 +94,7 @@
   },
   {
    "nom": "net.js",
-   "sha256": "07d0e3f5b85d6ee0ec090e479c13192b44bbed48f2a4289ea2cfd4116534e3b7",
+   "sha256": "c58508549a1b94c1d3dca2b14c149a1fcabd17984aa6dde10538b8dabf0a12bf",
    "taille": 4452
   },
   {
@@ -143,13 +144,13 @@
   },
   {
    "nom": "siege.js",
-   "sha256": "30c09108370c9605b1b1a4edc4d3ffc3e260e1e24ce30cbd4da4fc1d674b27fc",
-   "taille": 23815
+   "sha256": "3a3942f0bff8eb7433aa22d86b88ff7d35daf2e759ccb44e63288a24dfd1c59f",
+   "taille": 27892
   },
   {
    "nom": "sim.js",
-   "sha256": "c59257ccfb91ab17988890d432f769fdb078a1c7444e693a57ee337f7c326b7d",
-   "taille": 54288
+   "sha256": "51fe1411ca43152590b6a23f2411a720d46d1430c147417df91410e9738754d0",
+   "taille": 54620
   },
   {
    "nom": "snd/abird.ogg",

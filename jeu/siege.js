@@ -33,6 +33,10 @@ export const ART = {
   canon: { n: 'Canon à grenades', t: 'Tourelle à explosions. Trois niveaux.', p: 950, pose: 1, m: 1.28, hp: 420 },
   air: { n: 'Frappe aérienne', t: 'Un avion bombarde la zone que tu vises.', p: 900, m: 1.15 },
   nuke: { n: 'Bombe atomique', t: 'Efface la vague. Les colosses perdent 60 % de leur vie.', p: 4500, m: 1.6 },
+  /* Munitions spéciales : trois niveaux chacune, elles s'additionnent. l : ce que fait chaque niveau. */
+  perce: { n: 'Balles pénétrantes', p: 500, m: 1.7, max: 3, l: ['La balle traverse une poule et touche la suivante.', 'La balle traverse deux poules, et mieux les planches.', 'La balle traverse quatre poules d\'affilée.'] },
+  feu: { n: 'Balles enflammées', p: 700, m: 1.7, max: 3, l: ['La poule touchée brûle pendant 2 secondes et demie.', 'Le feu brûle plus fort et plus longtemps.', 'Le feu est terrible et saute sur les poules voisines.'] },
+  boumb: { n: 'Balles explosives', p: 1000, m: 1.8, max: 3, l: ['Chaque balle fait une petite explosion à l\'impact.', 'L\'explosion est plus large et plus forte.', 'Une vraie déflagration à chaque balle.'] },
   deg: { n: 'Meilleures munitions', t: '+25 % de dégâts pour toutes tes armes.', p: 500, m: 1.7, max: 8 },
   soin: { n: 'Trousse de soin', t: 'Te rend toute ta vie.', p: 60 },
   rep: { n: 'Réparer l\'œuf', t: 'Rend 300 points à la coquille.', p: 180, m: 1.1 },
@@ -40,6 +44,30 @@ export const ART = {
 export const prix = (e, k) => Math.round(ART[k].p * Math.pow(ART[k].m || 1, e.ach?.[k] || 0) / 10) * 10;
 export const prixNiv = d => Math.round((d.t === 'tour' ? 350 : 800) * d.lv);
 export const DEFS = { tour: { r: 11, rate: .3, dmg: 10 }, canon: { r: 13, rate: 2.1, dmg: 0 } };
+
+/* ---------- Munitions spéciales ---------- */
+/* n : poules traversées ; d, k, s, mx : brûlure par seconde (fixe + part de la vie, au plus mx) et durée ; f, r : part des dégâts et rayon de l'explosion */
+export const BALLES = [2, 3, 4, 6, 10], PERCE = [0, 1, 2, 4];
+const FEU = [null, { d: 6, k: .05, s: 2.5, mx: 26 }, { d: 10, k: .07, s: 3, mx: 45 }, { d: 15, k: .09, s: 3.5, mx: 75 }], BOUMB = [null, { f: .35, r: .95 }, { f: .5, r: 1.25 }, { f: .65, r: 1.6 }];
+export const perce = (e, w) => G.siege && BALLES.includes(w) ? PERCE[clamp(e.ach?.perce | 0, 0, 3)] : 0;
+function enflammer(v, own, n, saute, s) { const F = FEU[n]; if (!F || v.dead || v.off) return; if (!(v.feu > 0)) v.feuT = .4; v.feu = Math.max(v.feu || 0, s || F.s); v.feuN = Math.max(v.feuN | 0, n); v.feuE = own; v.feuP = saute || (v.feuP && v.feu > 0); if (!(v.feuS > 0)) { v.feuS = .7; ev('feu', [v.id, r2(v.feu)]); } }
+/* Chez l'hôte, autour d'un tir : note où sont les poules touchées, applique les dégâts, puis le feu et les explosions. */
+export function munitions(e, w, ends, hits, tirer) {
+  const A = e.ach || {}, f = clamp(A.feu | 0, 0, 3), B = BOUMB[clamp(A.boumb | 0, 0, 3)]; if (!G.siege || !BALLES.includes(w) || (!f && !B)) return tirer();
+  const deg = 1 + .25 * (e.deg || 0), l = hits.map(h => { const v = G.ents[h[0]]; return v?.mon && !v.dead ? { v, x: v.x, y: v.y + .35 * v.sc, z: v.z, r: .4 * v.sc, d: clamp(+h[1] || 0, 0, 700) } : null; }).filter(Boolean); tirer(); if (G.phase !== 'play') return;
+  if (f) for (const q of l) enflammer(q.v, e, f, f === 3); if (!B) return;
+  const c = l.slice(0, 6); for (const p of ends.slice(0, 10)) { const [x, y, z] = p.map(Number); if (!Number.isFinite(x + y + z) || Math.hypot(x - e.x, z - e.z) > 60 || l.some(q => Math.hypot(q.x - x, q.y - y, q.z - z) < q.r + .35)) continue; const g = c.find(q => !q.v && Math.hypot(q.x - x, q.y - y, q.z - z) < .7); if (g) g.d += WP[w].dmg * deg; else if (c.length < 8) c.push({ x, y, z, d: WP[w].dmg * deg }); }
+  if (!c.length) return; ev('bex', [B.r, ...c.map(q => [r2(q.x), r2(q.y), r2(q.z)])]);
+  for (const q of c) for (const v of G.ents) { if (!v.mon || v.dead || v.off) continue; if (v === q.v) { hurt(v, q.d * B.f * .5, e, 14, 0); continue; } const d = Math.max(0, Math.hypot(v.x - q.x, v.y + .35 * v.sc - q.y, v.z - q.z) - .22 * v.sc); if (d < B.r) { hurt(v, q.d * B.f * (1 - d / B.r * .6), e, 14, 0); if (f) enflammer(v, e, f, f === 3); } }
+}
+/* Les flammes : une morsure toutes les 0,4 seconde. Au niveau 3, elles sautent une fois sur les voisines. */
+function bruler(dt) {
+  for (const v of G.ents) {
+    if (!v.mon || !(v.feuS > 0 || v.feu > 0)) continue; v.feuS = Math.max(0, (v.feuS || 0) - dt); if (v.dead || v.off || !(v.feu > 0)) { v.feu = 0; continue; } v.feu -= dt; if ((v.feuT -= dt) > 0) continue; v.feuT = .4; const F = FEU[v.feuN], own = v.feuE;
+    if (v.feuP) for (const o of G.ents) if (o.mon && !o.dead && !o.off && o !== v && !(o.feu > 0) && Math.hypot(o.x - v.x, o.y - v.y, o.z - v.z) < .35 + .4 * (o.sc + v.sc) && R() < .4) enflammer(o, own, v.feuN, false, 2);
+    if (v.feu <= 0) { v.feuN = 0; v.feuP = false; } hurt(v, Math.min(F.mx, F.d + v.hpM * F.k) * .4 * (1 + .25 * (own?.deg || 0)), own, 15, 0);
+  }
+}
 
 /* ---------- Mise en place ---------- */
 /* L'œuf se pose à l'endroit le plus dégagé près du centre. */
@@ -94,7 +122,7 @@ function naitre(t) {
 }
 /* Une poule entre en jeu : appliqué chez tout le monde. */
 export function poser(e, a) {
-  const T = TYPES[a[1]] || TYPES[0], O = G.oeuf, x = a[2], z = a[3]; Object.assign(e, { mt: a[1], sc: T.sc * (T.boss ? 1 : .94 + (e.id % 7) * .02), hp: a[4], hpM: a[4], breed: a[5], shade: ((e.id * 37) % 17 - 8) * .01, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: Math.atan2(O.x - x, O.z - z), ground: true, flap: false, anim: 0, st: 1, dead: false, off: false, nt: null, rag: null, mortT: 0, tk: R(), bec: .4 + R() * .5, cible: null, coin: 0, fache: 0, hitw: false, blq: 0, a: null, at: 0, sq: 1 + R() * 5 });
+  const T = TYPES[a[1]] || TYPES[0], O = G.oeuf, x = a[2], z = a[3]; Object.assign(e, { mt: a[1], sc: T.sc * (T.boss ? 1 : .94 + (e.id % 7) * .02), hp: a[4], hpM: a[4], breed: a[5], shade: ((e.id * 37) % 17 - 8) * .01, x, z, y: 0, vx: 0, vy: 0, vz: 0, wx: 0, wz: 0, yaw: Math.atan2(O.x - x, O.z - z), ground: true, flap: false, anim: 0, st: 1, dead: false, off: false, nt: null, rag: null, mortT: 0, tk: R(), bec: .4 + R() * .5, cible: null, coin: 0, fache: 0, hitw: false, blq: 0, a: null, at: 0, sq: 1 + R() * 5, feu: 0, feuN: 0, feuS: 0, feuT: 0, feuP: false, feuE: null, feuV: 0 });
 }
 
 /* ---------- Intelligence des assaillantes ---------- */
@@ -164,7 +192,7 @@ export function siegeTick(dt) {
   for (const e of G.ents) if (e.agent && !e.off && e.dead && e.resp > 0 && (e.resp -= dt) <= 0) { const O = G.oeuf; let x = O.x, z = O.z; for (let i = 0; i < 60; i++) { const a = R() * 6.283, d = 1.3 + R() * 1.6 + i * .03; x = O.x + Math.sin(a) * d; z = O.z + Math.cos(a) * d; if (W.free(x, z, .25)) break; } ev('spawn', [e.id, r2(x), r2(z)]); }
   for (const b of G.bombes) if ((b.t -= dt) <= 0) { b.f = 1; ev('proj', [b.own.id, 7, r2(clamp(b.x, -W.bx, W.bx)), W.H ? W.H - .7 : 9, r2(clamp(b.z, -W.bz, W.bz)), 0, -21, .01, 1]); } if (G.bombes.length) G.bombes = G.bombes.filter(b => !b.f);
   if (G.nukeT > 0 && (G.nukeT -= dt) <= 0) for (const v of G.ents) if (v.mon && !v.dead) { if (v.mt === 5) hurt(v, v.hpM * .6, G.nukeE, 12, 0); else { v.boumT = 1; tombe(v, G.nukeE, 12, 0); v.boumT = 0; } }
-  defendre(dt); ecarter(); const viv = G.ents.reduce((a, e) => a + (e.mon && !e.dead ? 1 : 0), 0); G.vivantes = viv;
+  defendre(dt); bruler(dt); ecarter(); const viv = G.ents.reduce((a, e) => a + (e.mon && !e.dead ? 1 : 0), 0); G.vivantes = viv;
   if (G.calme > 0) { if ((G.calme -= dt) <= 0) { G.calme = .01; lancer(); } return; }
   G.tVague += dt; if (G.file.length && (G.sp -= dt) <= 0) { G.sp = Math.max(.16, 1.05 - G.vague * .055) * (.5 + R()); if (viv < 58 && naitre(G.file[0])) G.file.shift(); }
   if (!G.file.length && !viv && G.vague) { const b = 60 + G.vague * 30; for (const e of G.ents) if (e.agent && !e.off) { e.or += b; e.pts += 10 + G.vague * 5; if (!e.dead) e.hp = Math.min(e.pow?.vie ? 150 : 100, e.hp + 40); } if (G.but && G.vague >= G.but) return fin(true); if (G.oeuf.hp < G.oeuf.max) { G.oeuf.hp = Math.min(G.oeuf.max, G.oeuf.hp + 80); ev('oeuf', [Math.ceil(G.oeuf.hp), -1]); } G.calme = CALME; ev('calme', [G.vague, b]); }

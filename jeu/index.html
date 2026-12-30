@@ -39,7 +39,7 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px 2px;border-radius:6px;ba
 #slots{display:flex;gap:5px}#slots div{position:relative;width:56px;height:52px;border-radius:9px;background:#2a170db0;border:2px solid #0000;display:grid;place-items:center;text-shadow:none}
 #slots div.on{border-color:var(--paille);background:#5a3820e6}#slots div.no svg{opacity:.16}#slots svg{width:42px;height:26px}
 #slots small{position:absolute;left:5px;top:1px;font-size:12px;opacity:.9;max-width:46px;overflow:hidden;white-space:nowrap}#slots u{position:absolute;right:5px;bottom:0;font-size:13px;text-decoration:none;color:var(--paille)}
-#ammo{width:200px}#wn{font-size:14px}#am{font:400 40px/1 Lilita}#am small{font-size:22px;opacity:.85}#gr{font-size:14px;color:var(--paille)}
+#ammo{width:200px}#wn{font-size:14px}#am{font:400 40px/1 Lilita}#am small{font-size:22px;opacity:.85}#gr{font-size:14px;color:var(--paille)}#mun{display:flex;gap:6px;margin-top:6px}#mun span{display:flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:7px;background:#c8392b;font:400 15px/1 Lilita;color:var(--creme)}#mun svg{width:27px;height:17px}
 #cross{left:50%;top:50%;width:26px;height:26px;margin:-13px}#cross::before,#cross::after{content:'';position:absolute;background:#fff;box-shadow:0 0 3px #000}#cross::before{left:12px;top:0;width:2px;height:26px;-webkit-mask:linear-gradient(#000 32%,#0000 0 68%,#000 0)}#cross::after{top:12px;left:0;height:2px;width:26px;-webkit-mask:linear-gradient(90deg,#000 32%,#0000 0 68%,#000 0)}
 #dot{left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff9;box-shadow:0 0 2px #0008}
 #hitm{left:50%;top:50%;width:34px;height:34px;margin:-17px;opacity:0;background:linear-gradient(45deg,#0000 46%,#fff 0 54%,#0000 0),linear-gradient(-45deg,#0000 46%,#fff 0 54%,#0000 0);-webkit-mask:radial-gradient(circle,#0000 30%,#000 0)}#hitm.hd{filter:sepia(1) saturate(9) hue-rotate(-30deg)}
@@ -97,7 +97,7 @@ label{display:grid;gap:5px;font-size:15px}input[type=text]{min-height:46px;borde
 #feed{top:266px}
 #bourse{left:16px;bottom:16px;display:flex;align-items:center;gap:9px;background:#2a170db8;border-radius:12px;padding:8px 16px 9px 11px;text-shadow:none}#bourse i{width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff0b4,#f5c451 42%,#c88a1e);box-shadow:inset 0 0 0 3px #a8701566}#or{font:400 34px/1 Lilita;color:var(--paille);font-variant-numeric:tabular-nums}#bourse span{padding:3px 10px;border-radius:8px;background:#0004;font-size:14px}
 #eclair{position:fixed;inset:0;background:#fffbe8;opacity:0;pointer-events:none;z-index:3}
-#panel[data-vue=arme]{width:min(920px,100%)}#ah{font-size:28px}#ar h3{font:400 20px/1 Lilita;color:var(--paille);margin:12px 0 7px}#ar h3:first-child{margin-top:0}.gar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:8px}
+#panel[data-vue=arme]{width:min(920px,100%)}#ah{font-size:28px}#ar h3{font:400 20px/1 Lilita;color:var(--paille);margin:12px 0 7px}#ar h3:first-child{margin-top:0}#ar .aide{margin:-3px 0 7px;max-width:none;font-size:14px;opacity:.85}.gar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:8px}
 .op.ar{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:62px;color:var(--creme)}.op.ar:hover:not(:disabled){background:#f5c45126;border-color:var(--paille)}.op.ar svg{width:46px;height:28px}.op.ar b{display:block;font-size:16px;line-height:1.2}.op.ar small{display:block;font-size:13px;line-height:1.25;opacity:.85}.op.ar i{font:400 21px/1 Lilita;color:var(--paille);font-style:normal;white-space:nowrap}.op.ar:disabled{cursor:default}.op.ar.cher{opacity:.5}.op.ar.own{border-color:#6fae4599;background:#6fae4526}.op.ar.own i{font-size:16px;color:#a9dc86}
 .bas{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;bottom:0;background:#2a170d;border-radius:12px;padding:12px 12px 15px}.bas .bt.go{font-size:22px;min-height:50px}
 #oalea{width:100%}
@@ -126,7 +126,7 @@ label{display:grid;gap:5px;font-size:15px}input[type=text]{min-height:46px;borde
   <div class="hud" id="bar">
     <div id="life"><div class="n"><span id="st"></span><span id="hp">100</span></div><div class="jau k" id="kv" hidden><i id="kvb"></i></div><div class="jau"><i id="hb"></i></div><div class="jau s"><i id="sbn"></i></div></div>
     <div id="slots"></div>
-    <div id="ammo"><div id="wn"></div><div id="am"></div><div id="gr"></div></div>
+    <div id="ammo"><div id="wn"></div><div id="am"></div><div id="gr"></div><div id="mun" hidden></div></div>
   </div>
   <div class="hud" id="pow"></div>
   <div class="hud" id="cine" hidden><span id="cn"></span></div>
@@ -197,7 +197,7 @@ label{display:grid;gap:5px;font-size:15px}input[type=text]{min-height:46px;borde
   <div class="v" data-v="how" hidden>
     <div id="kl"></div>
     <button class="bt sm tokeys">Modifier les touches</button>
-    <p>Chaque poule K.O. rapporte des pièces à toute l'équipe. Entre deux vagues, ouvre l'armurerie : armes, barricades, tourelles, réparations. Les munitions sont illimitées. Picorer du maïs rend un peu de vie. Si tu es K.O., tu reviens après 7 secondes : seul l'œuf compte.</p>
+    <p>Chaque poule K.O. rapporte des pièces à toute l'équipe. Entre deux vagues, ouvre l'armurerie : armes, barricades, tourelles, réparations. Les munitions sont illimitées, et tu peux les rendre pénétrantes, enflammées ou explosives. Picorer du maïs rend un peu de vie. Si tu es K.O., tu reviens après 7 secondes : seul l'œuf compte.</p>
     <button class="bt sm ret" data-go="back">Retour <kbd>Échap</kbd></button>
   </div>
   <div class="v" data-v="opt" hidden>

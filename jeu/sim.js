@@ -1,7 +1,7 @@
 // Œufs contre tous : physique, armes, destruction et poules du menu. Moteur repris de Chicken Espion HD ; les règles du siège sont dans siege.js.
 import { rng, clamp, topAt, botAt } from './world.js';
 import { BREEDS } from './hen.js';
-import { installer, siegeTick, monTick, tombe, acheter, ameliorer, lancer, frapper, atomiser } from './siege.js';
+import { munitions, perce, installer, siegeTick, monTick, tombe, acheter, ameliorer, lancer, frapper, atomiser } from './siege.js';
 
 export const WP = [null, null,
   { n: 'Revolver', mag: 6, dmg: 42, head: 100, rate: .3, spread: .006, rel: 1.4, loud: 30, cost: 6 },
@@ -148,10 +148,10 @@ export function ray(o, d, max, soft) {
   return { t: best, c: hit };
 }
 const sph = (o, d, x, y, z, r) => { const a = x - o[0], b = y - o[1], c = z - o[2], p = a * d[0] + b * d[1] + c * d[2]; if (p < 0) return -1; const q = a * a + b * b + c * c - p * p; return q > r * r ? -1 : Math.max(0, p - Math.sqrt(r * r - q)); };
-export function rayEnts(o, d, max, self) {
+export function rayEnts(o, d, max, self, sauf) {
   let t = max, e = null, head = false;
   for (const v of G.ents) {
-    if (v.dead || v === self || (v.agent && self?.agent && G.siege)) continue; const s = v.anim === 3 ? .16 : 0, pk = v.anim === 1;
+    if (v.dead || v === self || sauf?.includes(v) || (v.agent && self?.agent && G.siege)) continue; const s = v.anim === 3 ? .16 : 0, pk = v.anim === 1;
     if (v.mon && v.sc !== 1) { const c = v.sc, b = sph(o, d, v.x, v.y + .35 * c, v.z, .25 * c); if (b >= 0 && b < t) { t = b; e = v; head = false; } const f = (pk ? .4 : .22) * c, h = sph(o, d, v.x + Math.sin(v.yaw) * f, v.y + (pk ? .2 : .67) * c, v.z + Math.cos(v.yaw) * f, .125 * c); if (h >= 0 && h < t) { t = h; e = v; head = true; } continue; }
     const b = sph(o, d, v.x, v.y + .35 - s, v.z, .24); if (b >= 0 && b < t) { t = b; e = v; head = false; }
     const f = pk ? .4 : .22, h = sph(o, d, v.x + Math.sin(v.yaw) * f, v.y + (pk ? .2 : .67) - s, v.z + Math.cos(v.yaw) * f, .115); if (h >= 0 && h < t) { t = h; e = v; head = true; }
@@ -177,13 +177,13 @@ export function fire(e, o, d) {
   if (e.mag[w] <= 0) { reload(e); return false; }
   e.mag[w]--; e.cd = q.rate; e.kick = 1; e.rev = Math.max(e.rev, 5);
   if (q.proj) { const v = [d[0] * q.speed, d[1] * q.speed + (q.up || 0), d[2] * q.speed]; act(e, 'proj', [w, ...o.map(r2), ...v.map(r2)]); if (e.mag[w] <= 0) reload(e); return true; }
-  const hits = {}, props = {}, ends = [], [PN, PK] = PIERCE[w] || [0, 1];
+  const hits = {}, props = {}, ends = [], [PN0, PK0] = PIERCE[w] || [0, .7], PV = perce(e, w), PN = PN0 + (PV > 1 ? PV - 1 : 0), PK = PV > 1 ? Math.max(.75, PK0) : PK0;
   for (let i = 0; i < (q.pel || 1); i++) {
-    const k = jit(d, q.spread * (e.moveSp > 1 ? 1.8 : 1)); let f = o, pw = 1, left = 90, end;
-    for (let n = 0; n < 5; n++) { // une balle traverse les planches fines en perdant de la force
-      const a = ray(f, k, left), b = rayEnts(f, k, a.t, e), t = Math.min(a.t, b.t); end = [f[0] + k[0] * t, f[1] + k[1] * t, f[2] + k[2] * t];
-      if (b.e) { const h = hits[b.e.id] = hits[b.e.id] || [b.e.id, 0, 0]; h[1] += (b.head ? q.head : q.dmg) * pw * (1 + .25 * (e.deg || 0)); if (b.head) h[2] = 1; break; }
-      if (!a.c || a.c.ground) break; tally(props, a.c, (w === 4 ? 21 : Math.min(q.dmg, 95)) * pw, end); if (!thin(a.c) || n >= PN) break;
+    const k = jit(d, q.spread * (e.moveSp > 1 ? 1.8 : 1)); let f = o, pw = 1, left = 90, end, n = 0; const vus = [];
+    for (let g = 0; g < 14; g++) { // une balle traverse les planches fines en perdant de la force
+      const a = ray(f, k, left), b = rayEnts(f, k, a.t, e, vus), t = Math.min(a.t, b.t); end = [f[0] + k[0] * t, f[1] + k[1] * t, f[2] + k[2] * t];
+      if (b.e) { const h = hits[b.e.id] = hits[b.e.id] || [b.e.id, 0, 0]; h[1] += (b.head ? q.head : q.dmg) * pw * (1 + .25 * (e.deg || 0)); if (b.head) h[2] = 1; if (vus.length >= PV) break; vus.push(b.e); pw *= .85; f = end; left -= t; if (left < .2) break; continue; }
+      if (!a.c || a.c.ground) break; tally(props, a.c, (w === 4 ? 21 : Math.min(q.dmg, 95)) * pw, end); if (!thin(a.c) || n++ >= PN) break;
       pw *= PK; f = [end[0] + k[0] * .13, end[1] + k[1] * .13, end[2] + k[2] * .13]; left -= t + .13; if (left < .2) break;
     }
     ends.push(end.map(r2));
@@ -212,7 +212,7 @@ const predict = (e, t, a) => t === 'shot' ? ['shot', [e.id, a[0], a[1]], 1] : t 
 export const ev = (t, a) => hooks.onEv(t, a, 0);
 export function hostAct(e, t, a) {
   if (!e || (e.dead && t !== 'vague' && t !== 'achat')) return;
-  if (t === 'shot') { const [w, ends, hits, props] = a, q = WP[w]; if (G.phase !== 'play' || !q) return; e.rev = Math.max(e.rev, 5); ev('shot', [e.id, w, ends]); hits.forEach(h => hurt(G.ents[h[0]], clamp(h[1], 0, 700), e, w, h[2])); props.forEach(p => harm(p, e, w, 200)); if (!e.pow?.sil) { panic(e.x, e.z, q.loud); G.lastShot = { e, t: 1.5 }; } }
+  if (t === 'shot') { const [w, ends, hits, props] = a, q = WP[w]; if (G.phase !== 'play' || !q) return; e.rev = Math.max(e.rev, 5); ev('shot', [e.id, w, ends]); munitions(e, w, ends, hits, () => hits.forEach(h => hurt(G.ents[h[0]], clamp(h[1], 0, 700), e, w, h[2]))); props.forEach(p => harm(p, e, w, 200)); if (!e.pow?.sil) { panic(e.x, e.z, q.loud); G.lastShot = { e, t: 1.5 }; } }
   else if (t === 'melee') { const [w, hits, props] = a; ev('swing', [e.id, w]); if (G.phase !== 'play') return; hits.forEach(h => { const v = G.ents[h[0]]; hurt(v, clamp(h[1], 0, 260), e, w, 0); if (v) panic(v.x, v.z, 2.2); }); props.forEach(p => harm(p, e, w, 60)); }
   else if (t === 'proj') { if (G.phase !== 'play' || !WP[a[0]]?.proj) return; const p = { w: a[0], x: a[1], y: a[2], z: a[3], vx: a[4], vy: a[5], vz: a[6], own: e, t: WP[a[0]].fuse || 4 }; e.rev = Math.max(e.rev, 5); ev('proj', [e.id, ...a]); if (WP[a[0]].loud && !e.pow?.sil) panic(e.x, e.z, WP[a[0]].loud); return p; }
   else if (t === 'achat') acheter(e, a);
@@ -256,7 +256,7 @@ export function dropTick(dt) {
 }
 export function give(e, w) { if (e.has[w]) e.grain += WP[w].cost || 4; else { e.has[w] = 1; e.mag[w] = WP[w].mag || 0; } }
 export function hurt(v, dmg, by, w, head) {
-  if (!v || v.dead || v.off || G.phase !== 'play' || v.inv > 0) return; by = by || v; if (v.agent && by.agent && v !== by) return; if (v.agent && v === by && w) dmg *= .3; if (v.mon && by.agent) v.fache = 3; if (w && v !== by && by.pow?.deg) dmg *= 1.25; v.calm = 0; const g = v.arm > 0 && !(v === by && !w) ? Math.min(v.arm, dmg) : 0; if (g) v.arm -= g; v.hp -= dmg - g; ev('hit', [v.id, Math.round(dmg), by.id, head ? 1 : 0, Math.round(g)]);
+  if (!v || v.dead || v.off || G.phase !== 'play' || v.inv > 0) return; by = by || v; if (v.agent && by.agent && v !== by) return; if (v.agent && v === by && w) dmg *= .3; if (v.mon && by.agent && w !== 15) v.fache = 3; if (w && v !== by && by.pow?.deg) dmg *= 1.25; v.calm = 0; const g = v.arm > 0 && !(v === by && !w) ? Math.min(v.arm, dmg) : 0; if (g) v.arm -= g; v.hp -= dmg - g; if (w !== 15) ev('hit', [v.id, Math.round(dmg), by.id, head ? 1 : 0, Math.round(g)]);
   if (v.bot && by !== v && v.hp > 0) { v.bot.sus[by.id] = 1.7; v.bot.hurt = 1; }
   if (v.hp > 0) return; if (v.mon) return tombe(v, by, w, head); if (v.pow?.vie2 && !v.v2) { v.v2 = 1; v.hp = 50; v.inv = 1.5; return ev('sauve', [v.id]); }
   v.dead = true; v.anim = 6; v.armed = false; v.bino = false; v.wx = v.wz = 0; v.flap = false; v.hp = 0;
