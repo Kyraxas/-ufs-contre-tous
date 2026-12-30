@@ -1,0 +1,55 @@
+ŒUFS CONTRE TOUS
+================
+
+LANCER LE JEU
+Double-clique sur « Oeufs contre tous.exe », puis sur « Jouer ». Rien à
+installer. Il faut Windows 10 ou 11 (64 bits), Microsoft Edge (déjà présent)
+ou Google Chrome, et de préférence une vraie carte graphique.
+
+Au premier lancement, Windows peut afficher « Windows a protégé votre
+ordinateur », parce que le programme n'a pas de signature payante.
+Clique sur « Informations complémentaires », puis « Exécuter quand même ».
+
+LES MISES À JOUR
+Garde ce programme : il se met à jour tout seul au démarrage, depuis
+https://github.com/Kyraxas/-ufs-contre-tous
+Sans Internet, il lance la version que tu as déjà.
+
+LE BUT
+Protège l'œuf d'or. Les poules arrivent par vagues et le picorent. Chaque
+poule K.O. rapporte des pièces à toute l'équipe. S'il casse, c'est perdu.
+
+LES POULES
+- Poule : la base. - Poussin : fragile mais rapide (dès la vague 2).
+- Coq : costaud (vague 3). - Poule volante : passe par-dessus tout (vague 4).
+- Poule-bombe, rouge : explose au contact ou quand on la touche (vague 6).
+- Colosse : toutes les 5 vagues.
+
+L'ARMURERIE (touche B)
+Revolver, fusil de chasse, mitraillette, œufs explosifs, carabine à lunette,
+lance-grenades, lance-épis, minigun. Barricades, tourelles et canons à poser,
+que tu améliores en t'approchant (touche E). Frappe aérienne, bombe atomique,
+meilleures munitions, soins et réparation de l'œuf.
+
+COMMANDES (modifiables dans Options)
+Z Q S D ........ bouger              B ... armurerie
+Maj ............ courir              P ... lancer la vague
+Espace ......... voleter             E ... picorer, améliorer, réparer
+Clic gauche .... tirer               G ... frappe aérienne
+Clic droit ..... viser               H ... bombe atomique
+1 à 9, molette . changer d'arme      C ... première personne ou vue de dos
+R .............. recharger           N ... vision nocturne (cartes de nuit)
+Tab ............ scores              F11 . plein écran
+
+JOUER ENTRE AMIS (jusqu'à 8)
+« Jouer entre amis » : une personne crée un salon et donne le code de
+5 caractères. Vous défendez le même œuf. Tout le monde doit avoir la même
+version. Les PC se parlent directement : chaque joueur du salon peut donc
+techniquement voir l'adresse IP des autres. Ne joue qu'avec des gens que tu
+connais.
+
+ÇA RAME ?
+Options, puis qualité « Normale » ou « Légère », et relance le jeu.
+
+Jeu créé avec Claude, sur le moteur de Chicken Espion HD. Licences des
+composants libres : voir LICENCES.txt.
