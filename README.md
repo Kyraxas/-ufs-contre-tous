@@ -1,6 +1,6 @@
 # Œufs contre tous
 
-Toutes les poules du comté veulent ton œuf d'or. Achète des armes, pose des tourelles et tiens vague après vague, seul ou jusqu'à 8 entre amis.
+Ton œuf d'or est dans la grange, au milieu des champs de maïs, et toutes les poules du comté le veulent. Achète des armes, renforce les murs, pose des tourelles et tiens vague après vague, seul ou jusqu'à 8 entre amis.
 
 ![Au soleil couchant, une poule coiffée d'une casserole garde l'œuf d'or, minigun à l'aile, un colosse dans le dos](images/affiche.jpg)
 
@@ -23,10 +23,15 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 - **Des défenses à poser :** barricades, tourelles et canons à grenades, avec trois niveaux.
 - **Des munitions spéciales :** balles pénétrantes, enflammées et explosives, trois niveaux chacune, et tout se cumule.
 - **Les grands moyens :** frappe aérienne et bombe atomique.
-- **Vingt cartes** où presque tout se casse pièce par pièce, dont quatre de nuit noire.
+- **Quatre fermes faites pour le siège :** la grande ferme, la ferme de nuit avec ses projecteurs, la ferme sous l'orage et la moisson.
+- **Une grange à tenir :** ses murs et ses deux grandes portes cèdent sous les coups de bec. Tu les renforces en pierre, puis en métal, et tu les répares.
+- **Du maïs vivant :** les poules s'y cachent des tourelles, les explosions le couchent, les balles enflammées y mettent le feu, et de nouveaux chemins s'y ouvrent au fil des vagues.
+- **Des hauteurs :** le grenier et les miradors pour tirer par-dessus le maïs. Les poules volantes, elles, entrent par la trappe du grenier.
 - **10, 20, 30 vagues ou sans fin**, en trois niveaux de difficulté.
 
-![Une vague avec un colosse dans le verger](images/combat.jpg)
+![La grande ferme vue du ciel : la grange, la cour, les miradors et le maïs tout autour](images/ferme.jpg)
+
+![Une poule-bombe explose dans les barricades, les autres sortent du maïs](images/combat.jpg)
 
 ## Commandes
 
@@ -36,9 +41,9 @@ Il faut Windows 10 ou 11 (64 bits) et de préférence une vraie carte graphique.
 | Clic gauche, clic droit, R | tirer, viser, recharger |
 | 1 à 9 ou molette | changer d'arme |
 | B, P | armurerie, lancer la vague |
-| E | picorer, améliorer ou réparer une défense |
+| E | ouvrir une porte, renforcer un mur, améliorer ou réparer une défense, picorer |
 | G, H | frappe aérienne, bombe atomique |
-| C, N | première personne, vision nocturne |
+| C, N | première personne, vision nocturne (ferme de nuit) |
 
 Toutes les touches se changent dans les options.
 

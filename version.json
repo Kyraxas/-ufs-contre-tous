@@ -1,27 +1,22 @@
 {
- "numero": 5,
- "version": "1.4",
- "date": "2026-12-30",
+ "numero": 6,
+ "version": "2.0",
+ "date": "2026-12-31",
  "notes": [
-  "Nouvel accueil : ton œuf assiégé au soleil couchant, tourelles et colosse en direct.",
-  "Nouvelle héroïne, nouveau logo, nouvelle icône et menus en coquille d'œuf.",
-  "Trois tenues offertes : casserole de combat, peinture de guerre et cartouchière de maïs."
+  "Quatre fermes faites pour le siège : la grande ferme, la nuit, l'orage et la moisson, au milieu du maïs.",
+  "L'œuf est dans la grange : ses murs et ses portes cèdent, renforce-les en pierre puis en métal.",
+  "Le maïs cache les poules, se couche sous les explosions, brûle, et de nouveaux chemins s'y ouvrent."
  ],
  "web": [
   {
-   "nom": "abysses.js",
-   "sha256": "a01ef2327a538bdba51d22902a6139d00581d4eba9e97a86bb18caf30a95ec52",
-   "taille": 28569
-  },
-  {
    "nom": "accueil.js",
-   "sha256": "7f7c79ea2668fde56c2c9c1e707450d163dbff6425f5521999c0d040f77a564a",
-   "taille": 1499
+   "sha256": "c856460eec47c0d5deecd28bc209306925efc70cdab0941b50b4888115c5a2a2",
+   "taille": 1531
   },
   {
-   "nom": "aviation.js",
-   "sha256": "d74d83afae9a8e7770ce91ac8f5c06a74e090606f6195f7af468a3047d59f03a",
-   "taille": 24825
+   "nom": "champs.js",
+   "sha256": "18c4e6b728259fad7a16977b96a9cb34886b9531beefaa56651ed1190df69d77",
+   "taille": 14953
   },
   {
    "nom": "couverture.jpg",
@@ -29,19 +24,9 @@
    "taille": 460626
   },
   {
-   "nom": "dedales.js",
-   "sha256": "7279224e8c982eda590bd5d77cad2bc703dc37052469d48794a94e70ea7f9ae9",
-   "taille": 29686
-  },
-  {
-   "nom": "espace.js",
-   "sha256": "94e15acabfb75da3f28af4f25b9c4edf9e15f9e4a5a221b854ca56c16df3d757",
-   "taille": 29886
-  },
-  {
-   "nom": "folie.js",
-   "sha256": "e8d78d22a4238ee06049a9667f8e5503d439ac1bd22353229965970d35e7c7d8",
-   "taille": 84226
+   "nom": "ferme.js",
+   "sha256": "8c2ddde8e89b29597392b86dcb32c8ab95001a117062d7f1359d949fa1e5aa11",
+   "taille": 30113
   },
   {
    "nom": "fx.js",
@@ -50,18 +35,13 @@
   },
   {
    "nom": "game.js",
-   "sha256": "47032c48b8a54bc0f277f0b7114a61c727be6e6584c6a87508e94037424c8f9b",
-   "taille": 147781
+   "sha256": "6aa808b87ed3b028870c53097c90bfc5a7b3c571e5df994a55d6cea33883428b",
+   "taille": 159525
   },
   {
    "nom": "geo.js",
-   "sha256": "e71716585c67ceeff3911a3218b84957650e92ab929898b4e5e174cd760ad412",
-   "taille": 19230
-  },
-  {
-   "nom": "glace.js",
-   "sha256": "1043fb488028821ac9c2259e0ba83d445f822f2d578333107555d8eb3f622be9",
-   "taille": 37735
+   "sha256": "da43baaa3d4ea6107defe0660ccedda8fcedf63cbda59c0103d803e8279f30ce",
+   "taille": 19237
   },
   {
    "nom": "hen.js",
@@ -70,23 +50,13 @@
   },
   {
    "nom": "index.html",
-   "sha256": "c8a15d170429fc969b8d09852ee8a88667411fe86f8db63b98d0724c81fb9a5d",
-   "taille": 45182
-  },
-  {
-   "nom": "interieurs.js",
-   "sha256": "ff327a9bde6e7e12911ee5a05f423086b88e86d7326cf83b5f046ecc90b31b1a",
-   "taille": 27820
+   "sha256": "4662d275c70d5071482d215b5d6394f474ed9b48e01455c352e7712614a2bb43",
+   "taille": 45500
   },
   {
    "nom": "lanceur.html",
    "sha256": "1ceb3e10e1d7e325943c093083c6c61abf15bfeba1c355a7aa9447e068cbc98a",
    "taille": 19992
-  },
-  {
-   "nom": "lave.js",
-   "sha256": "5f8ab023be0c6afe24c46eccc65cd8867fb5201f2c60c8e99cded0dbb77217b7",
-   "taille": 59948
   },
   {
    "nom": "light.js",
@@ -100,13 +70,8 @@
   },
   {
    "nom": "net.js",
-   "sha256": "41a3ad3601c319d39648bad9b91ad4d89014897a67501b838c2b8842783c9716",
+   "sha256": "1e0a2d9cc656faf8e26f29e2fe5a98c12a5a4d1bc8351782f59ec77dcbb451f6",
    "taille": 4452
-  },
-  {
-   "nom": "nuit.js",
-   "sha256": "c97d25347040a263f82afb19c12a2f59f1d70f06c659bdfd607a0e53206b469c",
-   "taille": 65181
   },
   {
    "nom": "nunito.woff2",
@@ -125,23 +90,13 @@
   },
   {
    "nom": "post.js",
-   "sha256": "b4891b8e5a95e56c24496ba1993245b56eb7147fde6763406b02a484fa61ee35",
-   "taille": 10024
+   "sha256": "9deb7fe929f13ae549b2d2fce191ccd5f98df412354d202f7cd6f8635ec0fcda",
+   "taille": 10025
   },
   {
    "nom": "rapier.js",
    "sha256": "5283e715dfa09351c0bf02fa3f7416e443999455022735c4cb80d2c679a3f399",
    "taille": 2059590
-  },
-  {
-   "nom": "rayons.js",
-   "sha256": "fa180dbd53fd4650d5dde2d3c19f1ee053071c983985f9da0e7ce77936c41cdd",
-   "taille": 31103
-  },
-  {
-   "nom": "rooms.js",
-   "sha256": "f79b1404d8eb73e7d5b440bb6748a41b37c9c28be1495dcc502ee41bcb08a78c",
-   "taille": 35561
   },
   {
    "nom": "shop.js",
@@ -150,13 +105,13 @@
   },
   {
    "nom": "siege.js",
-   "sha256": "3a3942f0bff8eb7433aa22d86b88ff7d35daf2e759ccb44e63288a24dfd1c59f",
-   "taille": 27892
+   "sha256": "248cc6a4560113b28012fca994f465b51f9bc5471c05ffe8ee6d89cdfca4dafc",
+   "taille": 35186
   },
   {
    "nom": "sim.js",
-   "sha256": "51fe1411ca43152590b6a23f2411a720d46d1430c147417df91410e9738754d0",
-   "taille": 54620
+   "sha256": "f5a77cbddc831e4bf6669a03e7cd3c264b6a8b61d35b3ec9922baaf1b84e2366",
+   "taille": 54887
   },
   {
    "nom": "snd/abird.ogg",
@@ -514,16 +469,6 @@
    "taille": 513723
   },
   {
-   "nom": "snd/mus10a.ogg",
-   "sha256": "9f562651c68cfd41e3956f69d17efdd6b5a75594950e5f6238a10029a17e634f",
-   "taille": 702170
-  },
-  {
-   "nom": "snd/mus10t.ogg",
-   "sha256": "bef42c6d47cbfddec85fc0475df55dded9e3c8584f5b86fc6ac885718ae76bab",
-   "taille": 417612
-  },
-  {
    "nom": "snd/mus11a.ogg",
    "sha256": "6b4e5899c0eb7ac36747e5223e95fa45b4114b73ca32f8bf14d726488ae511dd",
    "taille": 576001
@@ -532,86 +477,6 @@
    "nom": "snd/mus11t.ogg",
    "sha256": "598db047463fe4b8d1c6886e282be59af82b8a701a5c4736bfb5239f1777b7c8",
    "taille": 312345
-  },
-  {
-   "nom": "snd/mus12a.ogg",
-   "sha256": "f841cdb23e3d19f282b45c089f4367d06675f9a35b9ecd538ccd8ad56e79c1c7",
-   "taille": 633223
-  },
-  {
-   "nom": "snd/mus12t.ogg",
-   "sha256": "93d0566d99658dbdeb655be530f6bcf286a3b00307b0f6300e0fb8edee79e8fb",
-   "taille": 408867
-  },
-  {
-   "nom": "snd/mus13a.ogg",
-   "sha256": "23c56ef627177e21d0ced5e2e6e1ddc68e76204e290806dc204a1de3b16d81b6",
-   "taille": 590338
-  },
-  {
-   "nom": "snd/mus13t.ogg",
-   "sha256": "08ab5ba1422bdcc25de6a293aab9e49b792e5c789f95883107f2902a31c397bf",
-   "taille": 354793
-  },
-  {
-   "nom": "snd/mus14a.ogg",
-   "sha256": "be197d22954f9e7c03e81e960e16cf84be6cdcd1d1333230b10a80bfe125106a",
-   "taille": 632433
-  },
-  {
-   "nom": "snd/mus14t.ogg",
-   "sha256": "092f9c6f0cac37a9575b2b844b102c8c9ea46280993d72867fdda93db14d01b5",
-   "taille": 456073
-  },
-  {
-   "nom": "snd/mus15a.ogg",
-   "sha256": "73818d66a40eceb345aa34a1c9a31b89e89cd16f412ec8d7351ed1b5ad3dc268",
-   "taille": 681911
-  },
-  {
-   "nom": "snd/mus15t.ogg",
-   "sha256": "5a72b465466735aaefefc833c6c01044f87a4bc881107448f1e576b1cec1cc10",
-   "taille": 429017
-  },
-  {
-   "nom": "snd/mus16a.ogg",
-   "sha256": "179a68e0856078786451593eb17f5adf5e7770d46dcd4faae7ff07d69e771de4",
-   "taille": 496048
-  },
-  {
-   "nom": "snd/mus16t.ogg",
-   "sha256": "5e85e5cf169d36bc295246a649c62a4e2c6a2655547f734666a0642ba1e1b7ca",
-   "taille": 275601
-  },
-  {
-   "nom": "snd/mus17a.ogg",
-   "sha256": "cd645d6cff6c450f8834fbd079fee3fa9b0d24bc099e9b58c5a511eeaae067c9",
-   "taille": 534236
-  },
-  {
-   "nom": "snd/mus17t.ogg",
-   "sha256": "06879736751003388bc95ae9e2768ddd571bad32bc446e18f02a78fe34ebefd3",
-   "taille": 371962
-  },
-  {
-   "nom": "snd/mus18a.ogg",
-   "sha256": "c2140084f66ec8c1891e2d7eba950bd6fe0d0a397ff8cd63847c98393ab13118",
-   "taille": 583593
-  },
-  {
-   "nom": "snd/mus18t.ogg",
-   "sha256": "93e73b1d201f2801e19541d67ca4f5d136abfd4c1984c9e49e170a5cafed1080",
-   "taille": 365092
-  },
-  {
-   "nom": "snd/mus19a.ogg",
-   "sha256": "6066c5e4ba20709f5a83a2c83b644720cf06cb73faddb0903f4609e7b2078b34",
-   "taille": 574084
-  },
-  {
-   "nom": "snd/mus19t.ogg",
-   "sha256": "45342905d4847364381126ac28a9c910c839be43d1a609bdaae2fa683347fa09",
-   "taille": 423704
   },
   {
    "nom": "snd/mus1a.ogg",
@@ -624,26 +489,6 @@
    "taille": 442490
   },
   {
-   "nom": "snd/mus20a.ogg",
-   "sha256": "4022c64a93a026a6e809a286b53718761eb0420ea3ef7f21c903fdb95ac17204",
-   "taille": 738840
-  },
-  {
-   "nom": "snd/mus20t.ogg",
-   "sha256": "1c44487a7204a42df244ce835a50cd85853ffaa3146d1f0e0773676a5fcb8f77",
-   "taille": 470591
-  },
-  {
-   "nom": "snd/mus21a.ogg",
-   "sha256": "3ef97fd36d0ed9aad2945f3490502dcd337916201791d46a22bd432787f27a4a",
-   "taille": 415357
-  },
-  {
-   "nom": "snd/mus21t.ogg",
-   "sha256": "12c769fa94068e3e2451fbd29b38e7d331485cf4e0213fb16ab48f40eecdd625",
-   "taille": 273837
-  },
-  {
    "nom": "snd/mus22a.ogg",
    "sha256": "07bdc9eb307485e7b4734bd6274cbb7aff44aae7f6b27c12b12808ea864c6218",
    "taille": 477309
@@ -652,136 +497,6 @@
    "nom": "snd/mus22t.ogg",
    "sha256": "252cadc16b343e02b731eeb17082827b7f5ec726e8020e6ad41127e47c413ff2",
    "taille": 376632
-  },
-  {
-   "nom": "snd/mus23a.ogg",
-   "sha256": "8a98caa1ead9d1e93f3b966e8e7aad32c9312a2acbeb7ebe5f03ca8090e18793",
-   "taille": 495883
-  },
-  {
-   "nom": "snd/mus23t.ogg",
-   "sha256": "68f019caee952d76f94f26257eb8a72bb541be21350e0e804310af47aea75f37",
-   "taille": 316964
-  },
-  {
-   "nom": "snd/mus24a.ogg",
-   "sha256": "54c2789ac7c7ebcdbfd00f74a2055255b35631f5db8f3b47aee33045145ccfd7",
-   "taille": 532292
-  },
-  {
-   "nom": "snd/mus24t.ogg",
-   "sha256": "2329d5979f8bb2f3936911fe109e4fdde5fad7ec751957d189210dafbe4d0c01",
-   "taille": 317827
-  },
-  {
-   "nom": "snd/mus25a.ogg",
-   "sha256": "7b59339103c1f791835765d1a6a6d9627c38f1c82174f81b8e92f65d547d920c",
-   "taille": 213574
-  },
-  {
-   "nom": "snd/mus25t.ogg",
-   "sha256": "038f3af7c5c4a75c3f04608972004db56dcdf0f517478d90a5e293a829fccb92",
-   "taille": 144021
-  },
-  {
-   "nom": "snd/mus26a.ogg",
-   "sha256": "f25207d3605fc5d4d982d96cfc30cc86d102334b09d86feb6faf0c60d45f3618",
-   "taille": 576340
-  },
-  {
-   "nom": "snd/mus26t.ogg",
-   "sha256": "0aefcbf915063da1458b9fbdc49a98ee7739cc919201d27c017cb25257482c5b",
-   "taille": 412616
-  },
-  {
-   "nom": "snd/mus27a.ogg",
-   "sha256": "25ffa12c29c5699be72b127b66e1dba9efe3890f4e770eb51f21a9f9d8329c54",
-   "taille": 571408
-  },
-  {
-   "nom": "snd/mus27t.ogg",
-   "sha256": "37f88281e4a947dfa6b77b3a0d60da6823f2427d29858ffd957f72ff25e98ec0",
-   "taille": 314684
-  },
-  {
-   "nom": "snd/mus2a.ogg",
-   "sha256": "bb017728507c208a0be5e559e18d7852496318e2a6ec3bff77ad58968cfee451",
-   "taille": 704731
-  },
-  {
-   "nom": "snd/mus2t.ogg",
-   "sha256": "0cdb379f5c17d8990d6cf6f9079ae3a2a2e5eabb01cfce594b74e885da260a91",
-   "taille": 477535
-  },
-  {
-   "nom": "snd/mus3a.ogg",
-   "sha256": "53f0a857ea6392390df5bcf843afc53d935c5c901419740a5fc6e8ff55d7cf4f",
-   "taille": 710477
-  },
-  {
-   "nom": "snd/mus3t.ogg",
-   "sha256": "7210454980cdb7570e455a7f4ba44a900b05a1b97f152c599602a361176f8d6d",
-   "taille": 472527
-  },
-  {
-   "nom": "snd/mus4a.ogg",
-   "sha256": "a5b5417f492fb1cd648f33c0149cd4a110763ab8f2be4b02c3fd9b5047b491eb",
-   "taille": 665430
-  },
-  {
-   "nom": "snd/mus4t.ogg",
-   "sha256": "4d185da7a88240aea41c523be75bf032ab1983e91e400b6e9356262175b1d503",
-   "taille": 435345
-  },
-  {
-   "nom": "snd/mus5a.ogg",
-   "sha256": "16a2bcb3672e45929f5f5016f196c710f7304a8a10e3ecc7053dd5fe2189e8d3",
-   "taille": 729115
-  },
-  {
-   "nom": "snd/mus5t.ogg",
-   "sha256": "56a6be5270e8fb5d726f71dd9b5dfdbf3218372b99a54f11b53329008f75a832",
-   "taille": 438721
-  },
-  {
-   "nom": "snd/mus6a.ogg",
-   "sha256": "6a03c1bb651153c6cf5b3d737917ffc37ce6ed6f041e278c52cc9e77d7071de8",
-   "taille": 760833
-  },
-  {
-   "nom": "snd/mus6t.ogg",
-   "sha256": "13e6a652a89edf509fb58308c4aa195fb7285856a277be2c5b7ca76452ffd17d",
-   "taille": 436670
-  },
-  {
-   "nom": "snd/mus7a.ogg",
-   "sha256": "0f95a7902c77e36e563ec9d9e7a9adfd7d67a292c3343a12e983c6d279e5094e",
-   "taille": 695021
-  },
-  {
-   "nom": "snd/mus7t.ogg",
-   "sha256": "da4bc18d674cc86a762fb74d1ff414f17af12048d3f5952f9413b43b9c63ff3e",
-   "taille": 438233
-  },
-  {
-   "nom": "snd/mus8a.ogg",
-   "sha256": "f0a2ff5fb5e7bc7ff224aab2a88686fc7e25352159adb197f19491ee54c97141",
-   "taille": 778878
-  },
-  {
-   "nom": "snd/mus8t.ogg",
-   "sha256": "a6f011d92277d6bf763b62f3536243359b7395f6c1936ff449b8cff33e7ffde2",
-   "taille": 485647
-  },
-  {
-   "nom": "snd/mus9a.ogg",
-   "sha256": "eb8d244036ae000ee87c972528eba62e2b25a759bcccd703beb14facf9d003ba",
-   "taille": 600969
-  },
-  {
-   "nom": "snd/mus9t.ogg",
-   "sha256": "26ec90d97160809c4151d7806722f03276fd97689a7a0e01c67dc45843d6f07f",
-   "taille": 429632
   },
   {
    "nom": "snd/pin.ogg",
@@ -1025,13 +740,8 @@
   },
   {
    "nom": "snd.js",
-   "sha256": "a4e57c60303d2cf40ac4d47cc718e5a1434fdf323518db04ced6d15169f59cbc",
-   "taille": 13413
-  },
-  {
-   "nom": "station.js",
-   "sha256": "be8c1d3d3e2942c63356bf675ed60b530919ed91b2f05ecf8c8915b78320b5ab",
-   "taille": 37268
+   "sha256": "997fa52c339682bca7f6e83fe55aa0a2ac462bbd40aee63ffe30b0afae6c7e58",
+   "taille": 14210
   },
   {
    "nom": "tenue.js",
@@ -1055,14 +765,14 @@
   },
   {
    "nom": "world.js",
-   "sha256": "5db84aee0b2da622d117a0aa99a3083682783ee940b0ccda6bd070a0ed1afb6b",
-   "taille": 130050
+   "sha256": "ecd88e1ef9b24b6a8b0a8efdaf4898d95c8108b631741b6fba9766a0addeddbe",
+   "taille": 113092
   }
  ],
  "exe": {
   "build": 3,
-  "sha256": "5bab00c027182bfa206cc557e02c9da5b46d1f9809f2170147b08b05ce63492b",
-  "taille": 34943351,
+  "sha256": "d3e74809dffbe3d7581541b8f3a524ee4dce404a315a6cefecf5771c95c1ed8d",
+  "taille": 34943539,
   "source": "38c782c51c19b243914933c0405605f49e70cfed354005e1f59322be074a63f7"
  }
 }

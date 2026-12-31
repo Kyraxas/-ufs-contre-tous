@@ -80,7 +80,7 @@ precision highp sampler2DArray; uniform sampler2DArray tA,tN; ${LITU} uniform fl
   };
   m.customProgramCacheKey = () => 'uber' + kind; return m;
 }
-const WIND = `uniform float uT; uniform float uWind; vec3 gust(vec3 w){float a=sin(uT*1.1+w.x*.35+w.z*.22)+.5*sin(uT*2.3+w.x*.9-w.z*.6); return vec3(a*.6+.35*sin(uT*5.+w.x*3.),0.,a*.35+.25*cos(uT*4.3+w.z*3.1))*uWind;}`;
+export const WIND = `uniform float uT; uniform float uWind; vec3 gust(vec3 w){float a=sin(uT*1.1+w.x*.35+w.z*.22)+.5*sin(uT*2.3+w.x*.9-w.z*.6); return vec3(a*.6+.35*sin(uT*5.+w.x*3.),0.,a*.35+.25*cos(uT*4.3+w.z*3.1))*uWind;}`;
 /* Feuillage découpé, traversé par la lumière */
 export function foliage(map, tint = '#ffffff', sway = .05) {
   const m = new THREE.MeshStandardMaterial({ map, color: tint, alphaTest: .42, side: THREE.DoubleSide, roughness: .72, vertexColors: true, envMapIntensity: .75 });

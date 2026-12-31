@@ -1,7 +1,7 @@
 // Œufs contre tous : physique, armes, destruction et poules du menu. Moteur repris de Chicken Espion HD ; les règles du siège sont dans siege.js.
 import { rng, clamp, topAt, botAt } from './world.js';
 import { BREEDS } from './hen.js';
-import { munitions, perce, installer, siegeTick, monTick, tombe, acheter, ameliorer, lancer, frapper, atomiser } from './siege.js';
+import { basculer, munitions, perce, installer, siegeTick, monTick, tombe, acheter, ameliorer, lancer, frapper, atomiser } from './siege.js';
 
 export const WP = [null, null,
   { n: 'Revolver', mag: 6, dmg: 42, head: 100, rate: .3, spread: .006, rel: 1.4, loud: 30, cost: 6 },
@@ -142,7 +142,7 @@ export function ray(o, d, max, soft) {
     for (let i = 0; i < 3; i++) { const lo = i === 0 ? c.x0 : i === 1 ? c.y0 : c.z0, hi = i === 0 ? c.x1 : i === 1 ? c.y1 : c.z1; if (Math.abs(d[i]) < 1e-7) { if (o[i] < lo || o[i] > hi) return; } else { let a = (lo - o[i]) / d[i], b = (hi - o[i]) / d[i]; if (a > b) [a, b] = [b, a]; if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return; } }
     if (t1 < 0 || t0 > best) return;
     if (c.ax) { const s = Math.max(t0, 0), f = Math.min(t1, best); for (let i = 0; i <= 16; i++) { const t = s + (f - s) * i / 16, x = o[0] + d[0] * t, y = o[1] + d[1] * t, z = o[2] + d[2] * t; if (y <= topAt(c, x, z) && y >= botAt(c, x, z)) { if (t < best) { best = t; hit = c; } return; } } return; }
-    if (t0 < 0) return; best = t0; hit = c;
+    if (t0 < 0) return; if (c.fente) { const y = o[1] + d[1] * t0; if (y > .42 && y < .88 && Math.abs(o[0] + d[0] * t0 - c.fente[0]) + Math.abs(o[2] + d[2] * t0 - c.fente[1]) < .56) return; } best = t0; hit = c; // la fente de tir laisse passer les balles
   };
   for (const c of W.one) if (!c.soft || soft) test(c); for (const g of W.gr) if (slab(o, d, g, best)) for (const c of g.l) test(c); if (soft) for (const c of W.soft) test(c);
   return { t: best, c: hit };
@@ -217,6 +217,7 @@ export function hostAct(e, t, a) {
   else if (t === 'proj') { if (G.phase !== 'play' || !WP[a[0]]?.proj) return; const p = { w: a[0], x: a[1], y: a[2], z: a[3], vx: a[4], vy: a[5], vz: a[6], own: e, t: WP[a[0]].fuse || 4 }; e.rev = Math.max(e.rev, 5); ev('proj', [e.id, ...a]); if (WP[a[0]].loud && !e.pow?.sil) panic(e.x, e.z, WP[a[0]].loud); return p; }
   else if (t === 'achat') acheter(e, a);
   else if (t === 'amel') ameliorer(e, a[0]);
+  else if (t === 'porte') basculer(e, a[0]);
   else if (t === 'vague') lancer();
   else if (t === 'frappe') frapper(e, a);
   else if (t === 'bombe') atomiser(e);

@@ -18,8 +18,16 @@ https://github.com/Kyraxas/-ufs-contre-tous
 Sans Internet, il lance la version que tu as déjà.
 
 LE BUT
-Protège l'œuf d'or. Les poules arrivent par vagues et le picorent. Chaque
-poule K.O. rapporte des pièces à toute l'équipe. S'il casse, c'est perdu.
+Protège l'œuf d'or, dans la grange. Les poules sortent du maïs par vagues et
+viennent le picorer. Chaque poule K.O. rapporte des pièces à toute l'équipe.
+S'il casse, c'est perdu.
+
+LA FERME
+Les murs et les deux grandes portes de la grange cèdent sous les coups de
+bec : renforce-les (pierre, puis métal) et répare-les. Les tourelles ne voient
+pas les poules cachées dans le maïs, mais les explosions le couchent et les
+balles enflammées le brûlent. Le grenier et les miradors passent par-dessus.
+Quatre fermes : la grande ferme, la nuit, l'orage, la moisson.
 
 LES POULES
 - Poule : la base. - Poussin : fragile mais rapide (dès la vague 2).
@@ -37,11 +45,11 @@ et réparation de l'œuf.
 COMMANDES (modifiables dans Options)
 Z Q S D ........ bouger              B ... armurerie
 Maj ............ courir              P ... lancer la vague
-Espace ......... voleter             E ... picorer, améliorer, réparer
+Espace ......... voleter             E ... portes, murs, tourelles, picorer
 Clic gauche .... tirer               G ... frappe aérienne
 Clic droit ..... viser               H ... bombe atomique
 1 à 9, molette . changer d'arme      C ... première personne ou vue de dos
-R .............. recharger           N ... vision nocturne (cartes de nuit)
+R .............. recharger           N ... vision nocturne (ferme de nuit)
 Tab ............ scores              F11 . plein écran
 
 JOUER ENTRE AMIS (jusqu'à 8)
